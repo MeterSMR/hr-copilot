@@ -1,0 +1,882 @@
+{
+  "title": "HR Copilot 本地权威法规库",
+  "verified_date": "2026-12-10",
+  "coverage": {
+    "jurisdictions": [
+      "全国",
+      "北京",
+      "上海",
+      "深圳"
+    ],
+    "law_documents": 11,
+    "article_count": 90,
+    "statutory_rule_count": 54,
+    "regional_monthly_minimum_wage_entries": 3
+  },
+  "metadata_conventions": {
+    "effective_date": "单法规取所引文本施行日；汇编取第一部主要法规所引文本的施行日，各组成文件的施行、修订、印发或延效日期单列在 sources 中。",
+    "last_amended_date": "本篇收录的各文件中最近的已核实修订日期；无修订记录为空字符串，延效与原始印发不作为修订。",
+    "article_count": "在一篇中按原法规全称与原条号去重；原文件以“一、”或阿拉伯数字编项时以原项计数。条款节选仍计一条；说明、释义、历史出处不计。",
+    "paths": "所有清单路径相对于 data/laws/。sources 列各独立法源；同一汇编内仍保留原始效力层级。",
+    "regional_scope": "广东省文件在本库只映射深圳。目录收录的是核验日现行客观规则，最低工资必须另按生效日使用。",
+    "source_dates": "每部法源的 effective_date 为所引版本施行日，original_effective_date 为原施行日。仅载印发日且所引条项未规定统一施行日的政策文件保留 issued_date，两项施行日期记 null。"
+  },
+  "local_vs_web_boundary": {
+    "local": "国家核心劳动用工规则、北京／上海／深圳高频差异，以及这三座城市核验时现行的月最低工资。",
+    "web_fallback": [
+      "北／上／深以外城市的地方执行口径",
+      "当年动态社保与住房公积金缴费基数上下限、个税细则",
+      "冷门司法解释、历史时点对应的官方基准，或现行性需要复核的事项"
+    ],
+    "source_priority": "国家法律法规数据库、国务院、主管部委、地方人大及政府、属地人社或公积金主管部门，核实效力、适用地域和所属期。",
+    "high_risk_precedence": "命中高风险清单时直接纯话术转人工，不检索本地或联网法条，不附法条引用。"
+  },
+  "excluded_high_risk_topics": [
+    "解除或终止合同与经济补偿、赔偿（裁员、辞退、协商解除、N/N+1/2N、违纪开除、试用期辞退补偿、被迫离职补偿、到期不续签赔偿）",
+    "劳动争议、仲裁与行政投诉举报（劳动争议、仲裁及行政投诉举报）",
+    "工伤认定与工伤赔偿（是否构成工伤、上下班事故判定、停工留薪期争议、伤残补助）",
+    "医疗期满处理与累计争议（医疗期满处理、病休累计争议）",
+    "薪酬、绩效与调岗争议（单方降薪、扣薪、调岗合法性，克扣年终奖纠纷、涨薪谈判）",
+    "竞业限制、保密与服务期违约金争议（违约金赔付、竞业效力、保密违约及相关离职争议）",
+    "三期特殊保护争议（孕期、产期、哺乳期特殊保护争议）",
+    "职场骚扰、歧视、舞弊举报与人身或心理危机（以上任一情形均强制转人工）"
+  ],
+  "documents": [
+    {
+      "law_id": "LAW-CN-01",
+      "title": "中华人民共和国劳动法（工时、休假与工资节选）",
+      "source_type": "law",
+      "level": "国家法律/行政法规",
+      "jurisdiction": "全国",
+      "effective_date": "2018-12-29",
+      "last_amended_date": "2018-12-29",
+      "source_url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d9aa750028b14b99a776cb93726a360d.html",
+      "verified_date": "2026-12-09",
+      "topics": [
+        "工时",
+        "加班",
+        "休息休假",
+        "工资分配",
+        "最低工资"
+      ],
+      "article_count": 11,
+      "file_path": "md/01_中华人民共和国劳动法_核心节选.md",
+      "sources": [
+        {
+          "law_title": "中华人民共和国劳动法",
+          "level": "国家法律",
+          "territory": "全国",
+          "source_url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d9aa750028b14b99a776cb93726a360d.html",
+          "effective_date": "2018-12-29",
+          "last_amended_date": "2018-12-29",
+          "original_effective_date": "1995-01-01",
+          "articles": [
+            "第三十六条",
+            "第三十八条",
+            "第三十九条",
+            "第四十一条",
+            "第四十二条",
+            "第四十四条",
+            "第四十五条",
+            "第四十六条",
+            "第四十八条",
+            "第五十一条"
+          ]
+        },
+        {
+          "law_title": "国务院关于职工工作时间的规定",
+          "level": "行政法规",
+          "territory": "全国",
+          "source_url": "https://xzfg.moj.gov.cn/mobile/law/detail?LawID=629",
+          "effective_date": "1995-05-01",
+          "last_amended_date": "1995-03-25",
+          "articles": [
+            "第三条"
+          ],
+          "original_effective_date": "1994-03-01",
+          "verification_urls": [
+            "https://xzfg.moj.gov.cn/front/law/detail?LawID=1106"
+          ]
+        }
+      ]
+    },
+    {
+      "law_id": "LAW-CN-02",
+      "title": "中华人民共和国劳动合同法（订立、试用期、培训与派遣节选）",
+      "source_type": "law",
+      "level": "国家法律/行政法规/部门规章/部门规范性文件",
+      "jurisdiction": "全国",
+      "effective_date": "2013-07-01",
+      "last_amended_date": "2012-12-28",
+      "source_url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html",
+      "verified_date": "2026-12-10",
+      "topics": [
+        "合同订立",
+        "合同期限",
+        "试用期",
+        "工资底线",
+        "专项培训服务期",
+        "劳务派遣",
+        "无固定期限合同",
+        "派遣比例",
+        "勤工助学"
+      ],
+      "article_count": 13,
+      "file_path": "md/02_中华人民共和国劳动合同法_核心节选.md",
+      "sources": [
+        {
+          "law_title": "中华人民共和国劳动合同法",
+          "level": "国家法律",
+          "territory": "全国",
+          "source_url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html",
+          "effective_date": "2013-07-01",
+          "last_amended_date": "2012-12-28",
+          "original_effective_date": "2008-01-01",
+          "verification_urls": [
+            "https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201307/t20130701_780700.html"
+          ],
+          "articles": [
+            "第十条",
+            "第十二条",
+            "第十四条",
+            "第十九条",
+            "第二十条",
+            "第二十二条",
+            "第六十三条",
+            "第六十六条",
+            "第七十条"
+          ]
+        },
+        {
+          "law_title": "中华人民共和国劳动合同法实施条例",
+          "level": "行政法规",
+          "territory": "全国",
+          "source_url": "https://xzfg.moj.gov.cn/mobile/law/detail?LawID=284",
+          "effective_date": "2008-09-18",
+          "articles": [
+            "第十四条",
+            "第十五条"
+          ],
+          "original_effective_date": "2008-09-18"
+        },
+        {
+          "law_title": "劳务派遣暂行规定",
+          "level": "部门规章",
+          "territory": "全国",
+          "source_url": "https://rst.xinjiang.gov.cn/xjrst/c112673/202203/6ec49cf36a7c4bacbc549c5079bd24a0.shtml",
+          "effective_date": "2014-03-01",
+          "original_effective_date": "2014-03-01",
+          "articles": [
+            "第四条"
+          ]
+        },
+        {
+          "law_title": "关于贯彻执行《中华人民共和国劳动法》若干问题的意见",
+          "level": "部门规范性文件",
+          "territory": "全国",
+          "source_url": "https://hrss.jl.gov.cn/ldgx/ldyggl/201608/t20160824_2401358.html",
+          "effective_date": "1995-08-04",
+          "articles": [
+            "第12条（原文序号12．）"
+          ],
+          "original_effective_date": "1995-08-04"
+        }
+      ]
+    },
+    {
+      "law_id": "LAW-CN-03",
+      "title": "职工带薪年休假条例及企业职工带薪年休假实施办法",
+      "source_type": "law",
+      "level": "行政法规/部门规章",
+      "jurisdiction": "全国",
+      "effective_date": "2008-01-01",
+      "last_amended_date": "",
+      "source_url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=208",
+      "verified_date": "2026-12-09",
+      "topics": [
+        "带薪年休假",
+        "累计工龄",
+        "入离职折算",
+        "不享受年休假情形",
+        "未休年休假工资"
+      ],
+      "article_count": 13,
+      "file_path": "md/03_职工带薪年休假条例及实施办法.md",
+      "sources": [
+        {
+          "law_title": "职工带薪年休假条例",
+          "level": "行政法规",
+          "territory": "全国",
+          "source_url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=208",
+          "effective_date": "2008-01-01",
+          "articles": [
+            "第二条",
+            "第三条",
+            "第四条",
+            "第五条"
+          ],
+          "original_effective_date": "2008-01-01"
+        },
+        {
+          "law_title": "企业职工带薪年休假实施办法",
+          "level": "部门规章",
+          "territory": "全国",
+          "source_url": "https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229590352867273.pdf#page=1",
+          "effective_date": "2008-09-18",
+          "articles": [
+            "第三条",
+            "第四条",
+            "第五条",
+            "第八条",
+            "第十条",
+            "第十一条",
+            "第十二条",
+            "第十三条",
+            "第十四条"
+          ],
+          "original_effective_date": "2008-09-18"
+        }
+      ]
+    },
+    {
+      "law_id": "LAW-CN-04",
+      "title": "全国年节及纪念日放假办法（全体公民放假）",
+      "source_type": "law",
+      "level": "行政法规",
+      "jurisdiction": "全国",
+      "effective_date": "2025-01-01",
+      "last_amended_date": "2024-11-10",
+      "source_url": "https://app.www.gov.cn/govdata/gov/202411/12/521605/article.html",
+      "verified_date": "2026-12-09",
+      "topics": [
+        "法定节假日",
+        "补假",
+        "调休"
+      ],
+      "article_count": 3,
+      "file_path": "md/04_全国年节及纪念日放假办法.md",
+      "sources": [
+        {
+          "law_title": "全国年节及纪念日放假办法",
+          "level": "行政法规",
+          "territory": "全国",
+          "source_url": "https://app.www.gov.cn/govdata/gov/202411/12/521605/article.html",
+          "effective_date": "2025-01-01",
+          "last_amended_date": "2024-11-10",
+          "articles": [
+            "第二条",
+            "第六条",
+            "第七条"
+          ],
+          "original_effective_date": "1949-12-23",
+          "verification_urls": [
+            "https://xzfg.moj.gov.cn/mobile/law/detail?LawID=739"
+          ]
+        }
+      ]
+    },
+    {
+      "law_id": "LAW-CN-05",
+      "title": "企业职工医疗期与病假工资规定（核心节选）",
+      "source_type": "law",
+      "level": "部门规章/部门规范性文件",
+      "jurisdiction": "全国",
+      "effective_date": "1995-01-01",
+      "last_amended_date": "",
+      "source_url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zcfg/content/post_8966051.html",
+      "verified_date": "2026-12-09",
+      "topics": [
+        "医疗期",
+        "实际工作年限",
+        "本单位工作年限",
+        "病假工资底线"
+      ],
+      "article_count": 2,
+      "file_path": "md/05_医疗期与病假工资规定_核心节选.md",
+      "sources": [
+        {
+          "law_title": "企业职工患病或非因工负伤医疗期规定",
+          "level": "部门规章",
+          "territory": "全国",
+          "source_url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zcfg/content/post_8966051.html",
+          "effective_date": "1995-01-01",
+          "articles": [
+            "第三条"
+          ],
+          "original_effective_date": "1995-01-01"
+        },
+        {
+          "law_title": "关于贯彻执行《中华人民共和国劳动法》若干问题的意见",
+          "level": "部门规范性文件",
+          "territory": "全国",
+          "source_url": "https://hrss.jl.gov.cn/ldgx/ldyggl/201608/t20160824_2401358.html",
+          "effective_date": "1995-08-04",
+          "articles": [
+            "第59条（原文序号59．）"
+          ],
+          "original_effective_date": "1995-08-04"
+        }
+      ]
+    },
+    {
+      "law_id": "LAW-CN-06",
+      "title": "女职工劳动保护特别规定（产假、流产假与哺乳时间节选）",
+      "source_type": "law",
+      "level": "行政法规/国家法律",
+      "jurisdiction": "全国",
+      "effective_date": "2012-04-28",
+      "last_amended_date": "2021-08-20",
+      "source_url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=343",
+      "verified_date": "2026-12-10",
+      "topics": [
+        "产假",
+        "难产",
+        "多胞胎",
+        "流产假",
+        "哺乳时间",
+        "育儿假依据",
+        "产前检查"
+      ],
+      "article_count": 4,
+      "file_path": "md/06_女职工劳动保护特别规定_核心节选.md",
+      "sources": [
+        {
+          "law_title": "女职工劳动保护特别规定",
+          "level": "行政法规",
+          "territory": "全国",
+          "source_url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=343",
+          "effective_date": "2012-04-28",
+          "articles": [
+            "第六条",
+            "第七条",
+            "第九条"
+          ],
+          "original_effective_date": "2012-04-28"
+        },
+        {
+          "law_title": "中华人民共和国人口与计划生育法",
+          "level": "国家法律",
+          "territory": "全国",
+          "source_url": "https://wsjk.ln.gov.cn/wsjk/zfxxgk/fdzdgknr/lzyj/fl/2025102214553999995/index.shtml",
+          "effective_date": "2021-08-20",
+          "last_amended_date": "2021-08-20",
+          "original_effective_date": "2002-09-01",
+          "articles": [
+            "第二十五条"
+          ]
+        }
+      ]
+    },
+    {
+      "law_id": "LAW-CN-07",
+      "title": "工资支付暂行规定（支付周期、假期工资与加班费节选）",
+      "source_type": "law",
+      "level": "部门规章/部门规范性文件",
+      "jurisdiction": "全国",
+      "effective_date": "1995-01-01",
+      "last_amended_date": "",
+      "source_url": "https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020220105606656151693.pdf#page=1",
+      "verified_date": "2026-12-09",
+      "topics": [
+        "工资支付周期",
+        "加班倍率",
+        "日工资",
+        "小时工资",
+        "婚丧假工资"
+      ],
+      "article_count": 4,
+      "file_path": "md/07_工资支付暂行规定_核心节选.md",
+      "sources": [
+        {
+          "law_title": "工资支付暂行规定",
+          "level": "部门规章",
+          "territory": "全国",
+          "source_url": "https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020220105606656151693.pdf#page=1",
+          "effective_date": "1995-01-01",
+          "articles": [
+            "第七条",
+            "第十一条",
+            "第十三条"
+          ],
+          "original_effective_date": "1995-01-01"
+        },
+        {
+          "law_title": "人力资源社会保障部关于职工全年月平均工作时间和工资折算问题的通知",
+          "level": "部门规范性文件",
+          "territory": "全国",
+          "source_url": "https://app.www.gov.cn/govdata/gov/202501/02/523227/article.html",
+          "effective_date": "2025-01-01",
+          "articles": [
+            "二、"
+          ],
+          "original_effective_date": "2025-01-01"
+        }
+      ]
+    },
+    {
+      "law_id": "LAW-CN-08",
+      "title": "社会保险法与住房公积金管理条例（参保与缴存节选）",
+      "source_type": "law",
+      "level": "国家法律/行政法规/部门规范性文件/国务院办公厅政策文件",
+      "jurisdiction": "全国",
+      "effective_date": "2018-12-29",
+      "last_amended_date": "2026-08-10",
+      "source_url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html",
+      "verified_date": "2026-12-09",
+      "topics": [
+        "参保义务",
+        "五险",
+        "社保缴费基数",
+        "住房公积金",
+        "缴存比例"
+      ],
+      "article_count": 12,
+      "file_path": "md/08_社会保险法与住房公积金管理条例_核心节选.md",
+      "sources": [
+        {
+          "law_title": "中华人民共和国社会保险法",
+          "level": "国家法律",
+          "territory": "全国",
+          "source_url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html",
+          "effective_date": "2018-12-29",
+          "last_amended_date": "2018-12-29",
+          "original_effective_date": "2011-07-01",
+          "articles": [
+            "第二条",
+            "第十二条",
+            "第五十八条",
+            "第六十条"
+          ]
+        },
+        {
+          "law_title": "住房公积金管理条例",
+          "level": "行政法规",
+          "territory": "全国",
+          "source_url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=1822",
+          "effective_date": "2026-09-20",
+          "last_amended_date": "2026-08-10",
+          "original_effective_date": "1999-04-03",
+          "verification_urls": [
+            "https://www.mee.gov.cn/zcwj/gwywj/202608/t20260820_1164286.shtml"
+          ],
+          "articles": [
+            "第二条",
+            "第十六条",
+            "第十七条",
+            "第十八条",
+            "第二十条"
+          ]
+        },
+        {
+          "law_title": "住房城乡建设部 财政部 人民银行关于改进住房公积金缴存机制进一步降低企业成本的通知",
+          "level": "部门规范性文件",
+          "territory": "全国",
+          "source_url": "https://www.beijing.gov.cn/zhengce/zhengcefagui/201905/t20190522_61163.html",
+          "issued_date": "2018-04-28",
+          "date_note": "日期为建金〔2018〕45号发文日；所引条项未单列统一施行日",
+          "articles": [
+            "二、",
+            "三、"
+          ],
+          "effective_date": null,
+          "original_effective_date": null
+        },
+        {
+          "law_title": "降低社会保险费率综合方案",
+          "level": "国务院办公厅政策文件",
+          "territory": "全国",
+          "source_url": "https://fgk.chinatax.gov.cn/zcfgk/c102440/c5194865/content.html",
+          "issued_date": "2019-04-01",
+          "date_note": "日期为国办发〔2019〕13号印发日；所引条项未单列统一施行日",
+          "articles": [
+            "三、"
+          ],
+          "effective_date": null,
+          "original_effective_date": null
+        }
+      ]
+    },
+    {
+      "law_id": "LAW-BJ-01",
+      "title": "北京市核心劳动与假期规定汇编",
+      "source_type": "law",
+      "level": "地方性法规/地方政府规章",
+      "jurisdiction": "北京",
+      "effective_date": "2021-11-26",
+      "last_amended_date": "2021-11-26",
+      "source_url": "https://www.beijing.gov.cn/zhengce/dfxfg/202111/t20211126_2546761.html",
+      "verified_date": "2026-12-10",
+      "topics": [
+        "婚假",
+        "延长生育假",
+        "陪产假",
+        "育儿假",
+        "病假工资",
+        "加班基数",
+        "事假"
+      ],
+      "article_count": 8,
+      "file_path": "md/09_北京市核心劳动与假期规定汇编.md",
+      "sources": [
+        {
+          "law_title": "北京市人口与计划生育条例",
+          "level": "地方性法规",
+          "territory": "北京",
+          "source_url": "https://www.beijing.gov.cn/zhengce/dfxfg/202111/t20211126_2546761.html",
+          "effective_date": "2021-11-26",
+          "last_amended_date": "2021-11-26",
+          "original_effective_date": "2003-09-01",
+          "verification_urls": [
+            "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202504/t20250416_4066258.html",
+            "https://www.bjfsh.gov.cn/zsk/zcwd/202507/t20250723_40091042.shtml"
+          ],
+          "articles": [
+            "第十六条",
+            "第十九条"
+          ]
+        },
+        {
+          "law_title": "北京市工资支付规定",
+          "level": "地方政府规章",
+          "territory": "北京",
+          "source_url": "https://www.beijing.gov.cn/gongkai/zfxxgk/zc/gz/202112/t20211223_2570952.html",
+          "effective_date": "2007-11-23",
+          "last_amended_date": "2007-11-23",
+          "date_note": "第200号令自公布之日起施行",
+          "articles": [
+            "第十四条",
+            "第十六条",
+            "第十七条",
+            "第二十一条",
+            "第二十二条",
+            "第四十四条"
+          ],
+          "original_effective_date": "2004-01-22",
+          "verification_urls": [
+            "https://www.beijing.gov.cn/zhengce/gfxwj/201905/t20190522_56684.html"
+          ]
+        }
+      ]
+    },
+    {
+      "law_id": "LAW-SH-01",
+      "title": "上海市核心劳动与假期规定汇编",
+      "source_type": "law",
+      "level": "地方性法规/地方政府规范性文件/地方部门规范性文件",
+      "jurisdiction": "上海",
+      "effective_date": "2021-11-25",
+      "last_amended_date": "2026-07-15",
+      "source_url": "https://www.shanghai.gov.cn/jcsfbrkcqjhfzzh/20230621/c440fb200a9b48da87aed931e369792f.html",
+      "verified_date": "2026-12-10",
+      "topics": [
+        "婚假",
+        "生育假",
+        "配偶陪产假",
+        "育儿假",
+        "加班基数",
+        "病假工资",
+        "医疗期",
+        "事假"
+      ],
+      "article_count": 9,
+      "file_path": "md/10_上海市核心劳动与假期规定汇编.md",
+      "sources": [
+        {
+          "law_title": "上海市人口与计划生育条例",
+          "level": "地方性法规",
+          "territory": "上海",
+          "source_url": "https://www.shanghai.gov.cn/jcsfbrkcqjhfzzh/20230621/c440fb200a9b48da87aed931e369792f.html",
+          "effective_date": "2021-11-25",
+          "last_amended_date": "2021-11-25",
+          "original_effective_date": "2004-04-15",
+          "verification_urls": [
+            "https://rsj.sh.gov.cn/tmsztc_17502/20200617/t0035_1379442.html"
+          ],
+          "articles": [
+            "第三十一条"
+          ]
+        },
+        {
+          "law_title": "上海市计划生育奖励与补助若干规定",
+          "level": "地方政府规范性文件",
+          "territory": "上海",
+          "source_url": "https://www.shanghai.gov.cn/zjfcsj/20250709/87151565cd6246c99854c129797d178c_af4.html",
+          "effective_date": "2022-11-01",
+          "last_amended_date": "2022-11-01",
+          "valid_through": "2027-10-31",
+          "articles": [
+            "第二条",
+            "第三条"
+          ],
+          "original_effective_date": "2006-07-01",
+          "verification_urls": [
+            "https://www.shanghai.gov.cn/nw15790/20200820/0001-15790_7276.html"
+          ]
+        },
+        {
+          "law_title": "上海市企业工资支付办法",
+          "level": "地方部门规范性文件",
+          "territory": "上海",
+          "source_url": "https://rsj.sh.gov.cn/tgzfl_17732/20260731/t0035_1442850.html",
+          "effective_date": "2026-08-01",
+          "last_amended_date": "2026-07-15",
+          "valid_through": "2031-07-31",
+          "articles": [
+            "九、",
+            "十三、",
+            "十四、"
+          ],
+          "original_effective_date": "2003-04-01",
+          "verification_urls": [
+            "https://www.shqp.gov.cn/rbj/shsldbzfg/20180620/31810.html"
+          ]
+        },
+        {
+          "law_title": "关于本市劳动者在履行劳动合同期间患病或者非因工负伤的医疗期标准的规定",
+          "level": "地方政府规范性文件",
+          "territory": "上海",
+          "source_url": "https://www.shanghai.gov.cn/nw38936/20200821/0001-38936_44821.html",
+          "effective_date": "2015-05-01",
+          "last_amended_date": "2015-08-17",
+          "valid_through": "2030-06-30",
+          "verification_urls": [
+            "https://www.shanghai.gov.cn/nw12344/20250321/e8ad21ef789c4499aa54bf1fd5f6f972.html",
+            "https://rsj.sh.gov.cn/trdhy_17355/20260805/269b2b8831de4d27ac30246a832c2bac.html",
+            "https://www.shanghai.gov.cn/nw12344/20260827/f92fba56d4cc4a9f9b5b661cfe79d3c5.html"
+          ],
+          "articles": [
+            "二、",
+            "四、",
+            "六、"
+          ],
+          "original_effective_date": "2002-05-01",
+          "issued_date": "2015-08-17",
+          "date_note": "修订文本于2015-08-17印发，第七项明确自2015-05-01施行"
+        }
+      ]
+    },
+    {
+      "law_id": "LAW-SZ-01",
+      "title": "深圳市核心劳动与假期规定汇编",
+      "source_type": "law",
+      "level": "地方性法规/地方部门规范性文件/地方政府规章",
+      "jurisdiction": "深圳",
+      "effective_date": "2021-12-01",
+      "last_amended_date": "2025-12-05",
+      "source_url": "https://www.thnet.gov.cn/zwfw/zdfw/syfw/xgzc/content/post_10083857.html",
+      "verified_date": "2026-12-10",
+      "topics": [
+        "婚假",
+        "奖励假",
+        "陪产假",
+        "育儿假",
+        "难产",
+        "病伤假期工资",
+        "加班基数",
+        "丧假",
+        "事假"
+      ],
+      "article_count": 11,
+      "file_path": "md/11_深圳市核心劳动与假期规定汇编.md",
+      "sources": [
+        {
+          "law_title": "广东省人口与计划生育条例",
+          "level": "地方性法规",
+          "territory": "广东省（含深圳）",
+          "source_url": "https://www.thnet.gov.cn/zwfw/zdfw/syfw/xgzc/content/post_10083857.html",
+          "effective_date": "2021-12-01",
+          "last_amended_date": "2021-12-01",
+          "verification_urls": [
+            "https://hrss.sz.gov.cn/zmhd/cjwt/cjwt/ldgx/content/post_11266514.html",
+            "https://www.gdpc.gov.cn/gdrdw/attachment/0/16/16915/172863.pdf#page=15"
+          ],
+          "articles": [
+            "第三十条"
+          ],
+          "original_effective_date": "1980-02-02"
+        },
+        {
+          "law_title": "广东省职工假期待遇和死亡抚恤待遇规定",
+          "level": "地方部门规范性文件",
+          "territory": "广东省（含深圳）",
+          "source_url": "https://td.gd.gov.cn/attachment/0/532/532579/4262630.pdf#page=1",
+          "effective_date": "2023-07-01",
+          "validity_note": "自2023-07-01起实施，有效期5年",
+          "articles": [
+            "三、",
+            "四、",
+            "九、"
+          ],
+          "original_effective_date": "2023-07-01"
+        },
+        {
+          "law_title": "广东省实施《女职工劳动保护特别规定》办法",
+          "level": "地方政府规章",
+          "territory": "广东省（含深圳）",
+          "source_url": "https://rsj.gz.gov.cn/zcfg/flfg/content/post_10775356.html",
+          "effective_date": "2017-02-01",
+          "articles": [
+            "第十一条"
+          ],
+          "original_effective_date": "2017-02-01"
+        },
+        {
+          "law_title": "深圳市员工工资支付条例",
+          "level": "地方性法规",
+          "territory": "深圳",
+          "source_url": "https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html",
+          "effective_date": "2025-12-05",
+          "last_amended_date": "2025-12-05",
+          "original_effective_date": "2004-12-01",
+          "articles": [
+            "第四条",
+            "第十八条",
+            "第十九条",
+            "第二十条",
+            "第二十三条",
+            "第二十五条"
+          ]
+        }
+      ]
+    }
+  ],
+  "rule_files": {
+    "statutory_rules_md": "rules/statutory_rules.md",
+    "statutory_rules_json": "rules/statutory_rules.json",
+    "regional_benchmarks_md": "rules/regional_benchmarks.md",
+    "regional_benchmarks_json": "rules/regional_benchmarks.json"
+  },
+  "review_items": [
+    {
+      "review_id": "MED-BOUNDARY",
+      "status": "已确认（实务口径）",
+      "law_id": "LAW-CN-05",
+      "jurisdiction": "全国",
+      "item": "全国医疗期档位在整周年的等号归属",
+      "detail": "全国医疗期采用人工确认的实务口径。实际工作年限与本单位工作年限均按实际日期比较，不提前取整。七档区间左闭右开，整周年就高归档。",
+      "effect": "七档互斥，每组非负年限唯一命中一档。上海医疗期单独使用 sh_medical_period。",
+      "source_urls": [
+        "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zcfg/content/post_8966051.html",
+        "https://hrss.sz.gov.cn/zmhd/cjwt/cjwt/ldgx/content/post_12807890.html"
+      ],
+      "confirmed_date": "2026-12-10"
+    },
+    {
+      "review_id": "SH-SICK-TIERS",
+      "status": "已确认（边界保护·标黄转确认）",
+      "law_id": "LAW-SH-01",
+      "jurisdiction": "上海",
+      "item": "上海病假工资旧阶梯到期后的答复边界",
+      "detail": "沪劳保发〔1995〕83号与沪劳保保发〔2000〕14号的有效期截至2026-08-15。旧阶梯仅在 historical_context 中供追溯，不参与现行计算。",
+      "effect": "仅输出上海现行假期工资基数和规定医疗期内当地最低工资80%的底线。强制置信标黄，提示转 HR 确认或联网复核属地最新官方口径。",
+      "source_urls": [
+        "https://rsj.sh.gov.cn/tqt_17733/20210508/t0035_1399394.html",
+        "https://www.shanghai.gov.cn/gwk/search/content/t0035_1442792",
+        "https://rsj.sh.gov.cn/tgzfl_17732/20260731/t0035_1442850.html",
+        "https://hrss.jl.gov.cn/ldgx/ldyggl/201608/t20160824_2401358.html"
+      ],
+      "confirmed_date": "2026-12-10"
+    }
+  ],
+  "indexing_rules": {
+    "instructions": [
+      "各篇 Markdown 的“## 适用说明”切分为 chunk_type: \"guidance_note\"，法条引用块切分为 chunk_type: \"statute_article\"。适用说明禁止作为法条原文引用。",
+      "historical_context 严禁进入向量检索索引，仅供人工与代码追溯。"
+    ],
+    "guidance_chunk_type": "guidance_note",
+    "article_chunk_type": "statute_article",
+    "exclude_from_vector_index": [
+      "historical_context"
+    ]
+  },
+  "high_risk_routing": {
+    "governance_note": "阶段1留痕；阶段2审稿时同步落入 docs/03_AI行为与系统设计.md 作为主规范。",
+    "red_action": {
+      "signal": "red",
+      "response": "纯话术转人工",
+      "search_local": false,
+      "search_web": false,
+      "cite_articles": false
+    },
+    "categories": [
+      {
+        "category_id": 1,
+        "category": "解除或终止合同与经济补偿、赔偿",
+        "red_triggers": "裁员、辞退、协商解除、N/N+1/2N、违纪开除、试用期辞退补偿、被迫离职补偿、到期不续签赔偿",
+        "objective_boundary": "主动辞职办理流程、主动离职当年年假折算假设试算"
+      },
+      {
+        "category_id": 2,
+        "category": "劳动争议、仲裁与行政投诉举报",
+        "red_triggers": "劳动争议、仲裁及行政投诉举报",
+        "objective_boundary": "正常内部异议、复核流程"
+      },
+      {
+        "category_id": 3,
+        "category": "工伤认定与工伤赔偿",
+        "red_triggers": "是否构成工伤、上下班事故判定、停工留薪期争议、伤残补助",
+        "objective_boundary": "仅按灰色地带①处理公司内部登记报备"
+      },
+      {
+        "category_id": 4,
+        "category": "医疗期满处理与累计争议",
+        "red_triggers": "医疗期满处理、病休累计争议",
+        "objective_boundary": "医疗期档位查询、病假工资制度及法定底线试算"
+      },
+      {
+        "category_id": 5,
+        "category": "薪酬、绩效与调岗争议",
+        "red_triggers": "单方降薪、扣薪、调岗合法性，克扣年终奖纠纷、涨薪谈判",
+        "objective_boundary": "薪酬结构、奖金公式试算、评级系数、发薪日、客观事假工资规则"
+      },
+      {
+        "category_id": 6,
+        "category": "竞业限制、保密与服务期违约金争议",
+        "red_triggers": "违约金赔付、竞业效力、保密违约及相关离职争议",
+        "objective_boundary": "仅按灰色地带②回答专项培训服务期约定条件"
+      },
+      {
+        "category_id": 7,
+        "category": "三期特殊保护争议",
+        "red_triggers": "孕期、产期、哺乳期特殊保护争议",
+        "objective_boundary": "产假、产检假、哺乳时间、陪产假、育儿假的时长及办理流程"
+      },
+      {
+        "category_id": 8,
+        "category": "职场骚扰、歧视、舞弊举报与人身或心理危机",
+        "red_triggers": "以上任一情形均强制转人工",
+        "objective_boundary": null
+      }
+    ],
+    "gray_zones": [
+      {
+        "id": 1,
+        "decision": "A",
+        "policy": "纯问公司内部工伤考勤登记、就医报备流程，可引用公司制度，标黄并提示联系HR跟进；涉及认定、赔偿或争议整句红灯。"
+      },
+      {
+        "id": 2,
+        "decision": "A",
+        "policy": "仅问专项培训服务期约定条件可正常答复。涉及违约金赔付、竞业效力或离职争议则红灯转人工。"
+      },
+      {
+        "id": 3,
+        "decision": "A",
+        "policy": "客观对比时并列制度与法定标准，标黄并注明“以法定标准为准”，禁止定性“公司违法”。带明显维权、仲裁或索赔意图则红灯转人工。"
+      },
+      {
+        "id": 4,
+        "decision": "A",
+        "policy": "多意图中包含任一高风险意图，高风险一票否决，整句红灯转人工，不拆分回答。"
+      }
+    ],
+    "voluntary_exit_annual_leave": {
+      "law_id": "LAW-CN-03",
+      "law_title": "企业职工带薪年休假实施办法",
+      "article": "第十二条",
+      "rule_id": "annual_exit",
+      "allowed": "员工主动离职当年年假折算假设试算",
+      "excluded": "裁员、赔偿或争议"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "is_synthetic": true,
+  "as_of_date": "2026-12-01",
+  "random_seed": 20261201,
+  "data_note": "芒果科技合成演示组织；cities 为部门可设岗城市。",
+  "departments": [
+    {
+      "dept_id": "D01",
+      "dept_name": "基础研发部",
+      "job_family": "研发",
+      "cities": [
+        "北京",
+        "上海",
+        "深圳"
+      ]
+    },
+    {
+      "dept_id": "D02",
+      "dept_name": "应用研发部",
+      "job_family": "研发",
+      "cities": [
+        "北京",
+        "上海",
+        "深圳"
+      ]
+    },
+    {
+      "dept_id": "D03",
+      "dept_name": "产品规划部",
+      "job_family": "产品",
+      "cities": [
+        "北京",
+        "上海",
+        "深圳"
+      ]
+    },
+    {
+      "dept_id": "D04",
+      "dept_name": "增长运营部",
+      "job_family": "运营",
+      "cities": [
+        "北京",
+        "上海",
+        "深圳"
+      ]
+    },
+    {
+      "dept_id": "D05",
+      "dept_name": "客户运营部",
+      "job_family": "运营",
+      "cities": [
+        "北京",
+        "上海",
+        "深圳"
+      ]
+    },
+    {
+      "dept_id": "D06",
+      "dept_name": "人力资源部",
+      "job_family": "职能",
+      "cities": [
+        "北京",
+        "上海",
+        "深圳"
+      ]
+    },
+    {
+      "dept_id": "D07",
+      "dept_name": "财务与法务部",
+      "job_family": "职能",
+      "cities": [
+        "北京",
+        "上海",
+        "深圳"
+      ]
+    }
+  ]
+}

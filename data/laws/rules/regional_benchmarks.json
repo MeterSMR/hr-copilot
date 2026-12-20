@@ -1,0 +1,57 @@
+{
+  "verified_date": "2026-12-09",
+  "scope": "北京、上海、深圳，全日制就业劳动者在法定或约定工作时间提供正常劳动时的月最低工资。按工资所属期及适用地区选取；本表只保留核验时现行一档。",
+  "currency": "CNY",
+  "unit": "元/月",
+  "benchmarks": [
+    {
+      "jurisdiction": "北京",
+      "metric": "monthly_minimum_wage",
+      "amount": 2540,
+      "currency": "CNY",
+      "unit": "元/月",
+      "effective_date": "2025-09-01",
+      "source_title": "北京市人力资源和社会保障局等部门关于调整北京市2025年最低工资标准的通知",
+      "source_location": "第一项、第五项",
+      "source_url": "https://www.beijing.gov.cn/zhengce/zhengcefagui/202507/t20250728_4159830.html",
+      "verified_date": "2026-12-09"
+    },
+    {
+      "jurisdiction": "上海",
+      "metric": "monthly_minimum_wage",
+      "amount": 2740,
+      "currency": "CNY",
+      "unit": "元/月",
+      "effective_date": "2025-07-01",
+      "source_title": "上海市人力资源和社会保障局关于调整本市最低工资标准的通知",
+      "source_location": "通知首段、第一项",
+      "source_url": "https://rsj.sh.gov.cn/tgzfl_17732/20250714/t0035_1434097.html",
+      "verified_date": "2026-12-09"
+    },
+    {
+      "jurisdiction": "深圳",
+      "metric": "monthly_minimum_wage",
+      "amount": 2700,
+      "currency": "CNY",
+      "unit": "元/月",
+      "effective_date": "2026-09-01",
+      "source_title": "深圳市人力资源和社会保障局关于调整我市最低工资标准的通知",
+      "source_location": "通知首段",
+      "source_url": "https://hrss.sz.gov.cn/tzgg/content/post_12954870.html",
+      "verified_date": "2026-12-09"
+    }
+  ],
+  "annual_contribution_bases": {
+    "hardcode_current_amounts": false,
+    "principle": "社保与住房公积金缴费基数上下限按缴费地、适用年度及当地通知动态调整。社保个人基数上下限依全口径城镇单位就业人员平均工资核定；公积金通常以职工本人上年月平均工资为基数，地区上限依设区城市上年职工月平均工资核定。每次查询具体年度金额时，以属地主管部门公布并覆盖该所属期的通知为准。",
+    "related_rule_ids": [
+      "social_base",
+      "housing_base"
+    ],
+    "source_urls": [
+      "https://fgk.chinatax.gov.cn/zcfgk/c102440/c5194865/content.html",
+      "https://xzfg.moj.gov.cn/front/law/detail?LawID=1822",
+      "https://www.beijing.gov.cn/zhengce/zhengcefagui/201905/t20190522_61163.html"
+    ]
+  }
+}

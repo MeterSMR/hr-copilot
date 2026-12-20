@@ -1,0 +1,13 @@
+chunk_max_chars: 800
+chunk_overlap: 0
+vector_top_k: 20
+bm25_top_k: 20
+rrf_k: 60
+rrf_top_k: 20
+rerank_normalize: true
+rerank_top_n: 5
+rerank_d_max: 8
+cross_ref_max_depth: 2
+min_rerank_score: null
+eval_concurrency: 4
+official_domains: [flk.npc.gov.cn, gov.cn, xzfg.moj.gov.cn, mohrss.gov.cn, chinatax.gov.cn, beijing.gov.cn, shanghai.gov.cn, rsj.sh.gov.cn, sz.gov.cn]

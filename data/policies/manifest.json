@@ -1,0 +1,766 @@
+{
+  "paths_relative_to": "data/policies",
+  "total_documents": 9,
+  "total_chapters": 44,
+  "total_articles": 156,
+  "total_body_tables": 23,
+  "classification_note": "confidentiality 为完整文件密级。section_access 记录条款的可见范围，起止章号和条号均含边界。薪酬完整文件仅供获授权的管理序列人员和薪酬HR按职责查阅。",
+  "history_diff_note": "diff_summary_vs_current 仅记录 v2025.1 升版至 v2026.1 时的正常业务口径变更；现行 v2026.1 中另行埋入的 10 处冲突、低于法定标准及旧口径残留检测靶点不在该字段中列举，完整清单见 data/specs/planted_challenges.json。如需获取两版本全部逐字差异，请直接比对对应原文。",
+  "documents": [
+    {
+      "doc_id": "MG-HR-01",
+      "title": "芒果科技员工考勤与休假管理办法",
+      "company": "芒果科技有限公司",
+      "version": "v2026.1",
+      "status": "现行有效",
+      "effective_date": "2026-01-01",
+      "expiry_date": "",
+      "applicable_cities": [
+        "北京",
+        "上海",
+        "深圳"
+      ],
+      "applicable_levels": [
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8",
+        "P9",
+        "M1",
+        "M2",
+        "M3",
+        "M4"
+      ],
+      "applicable_employment_types": [
+        "全职正式",
+        "试用期",
+        "实习",
+        "外包",
+        "劳务派遣"
+      ],
+      "confidentiality": "公开",
+      "owner": "人力资源部",
+      "chapter_count": 5,
+      "article_count": 20,
+      "body_table_count": 4,
+      "scope_summary": "全职正式和试用期适用全部工时、假期与结算条款。实习按协议登记，派遣由双方核对现场考勤，外包仅涉及出入与安全记录。",
+      "preparation": "底稿改编",
+      "source_topics": [
+        "员工考勤与休假管理办法"
+      ],
+      "files": {
+        "md": "md/01_芒果科技员工考勤与休假管理办法.md",
+        "docx": "docx/01_芒果科技员工考勤与休假管理办法.docx"
+      },
+      "section_access": [
+        {
+          "chapter_start": 1,
+          "chapter_end": 5,
+          "article_start": 1,
+          "article_end": 20,
+          "confidentiality": "公开"
+        }
+      ],
+      "default_confidentiality": "公开"
+    },
+    {
+      "doc_id": "MG-HR-02",
+      "title": "芒果科技薪酬管理办法",
+      "company": "芒果科技有限公司",
+      "version": "v2026.1",
+      "status": "现行有效",
+      "effective_date": "2026-01-01",
+      "expiry_date": "",
+      "applicable_cities": [
+        "北京",
+        "上海",
+        "深圳"
+      ],
+      "applicable_levels": [
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8",
+        "P9",
+        "M1",
+        "M2",
+        "M3",
+        "M4"
+      ],
+      "applicable_employment_types": [
+        "全职正式",
+        "试用期"
+      ],
+      "confidentiality": "机密（管理层及HR）",
+      "owner": "人力资源部",
+      "chapter_count": 6,
+      "article_count": 20,
+      "body_table_count": 2,
+      "scope_summary": "全职正式和试用期员工适用定薪、奖金、调薪及发薪规则。实习、外包和派遣不套用公司薪档。",
+      "preparation": "底稿改编",
+      "source_topics": [
+        "薪酬管理办法"
+      ],
+      "files": {
+        "md": "md/02_芒果科技薪酬管理办法.md",
+        "docx": "docx/02_芒果科技薪酬管理办法.docx"
+      },
+      "section_access": [
+        {
+          "chapter_start": 1,
+          "chapter_end": 4,
+          "article_start": 1,
+          "article_end": 15,
+          "confidentiality": "公开"
+        },
+        {
+          "chapter_start": 5,
+          "chapter_end": 5,
+          "article_start": 16,
+          "article_end": 18,
+          "confidentiality": "机密（管理层及HR）"
+        },
+        {
+          "chapter_start": 6,
+          "chapter_end": 6,
+          "article_start": 19,
+          "article_end": 20,
+          "confidentiality": "公开"
+        }
+      ],
+      "default_confidentiality": "公开"
+    },
+    {
+      "doc_id": "MG-HR-03",
+      "title": "芒果科技差旅与报销管理办法",
+      "company": "芒果科技有限公司",
+      "version": "v2026.1",
+      "status": "现行有效",
+      "effective_date": "2026-01-01",
+      "expiry_date": "",
+      "applicable_cities": [
+        "北京",
+        "上海",
+        "深圳"
+      ],
+      "applicable_levels": [
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8",
+        "P9",
+        "M1",
+        "M2",
+        "M3",
+        "M4"
+      ],
+      "applicable_employment_types": [
+        "全职正式",
+        "试用期",
+        "实习"
+      ],
+      "confidentiality": "公开",
+      "owner": "人力资源部",
+      "chapter_count": 5,
+      "article_count": 17,
+      "body_table_count": 5,
+      "scope_summary": "全职正式及试用期按职级档执行，经批准随行的实习生适用基础档。外包和派遣按各自协议由用人单位或服务商结算。",
+      "preparation": "新编",
+      "source_topics": [],
+      "files": {
+        "md": "md/03_芒果科技差旅与报销管理办法.md",
+        "docx": "docx/03_芒果科技差旅与报销管理办法.docx"
+      },
+      "section_access": [
+        {
+          "chapter_start": 1,
+          "chapter_end": 5,
+          "article_start": 1,
+          "article_end": 17,
+          "confidentiality": "公开"
+        }
+      ],
+      "default_confidentiality": "公开"
+    },
+    {
+      "doc_id": "MG-HR-04",
+      "title": "芒果科技劳动合同管理办法",
+      "company": "芒果科技有限公司",
+      "version": "v2026.1",
+      "status": "现行有效",
+      "effective_date": "2026-01-01",
+      "expiry_date": "",
+      "applicable_cities": [
+        "北京",
+        "上海",
+        "深圳"
+      ],
+      "applicable_levels": [
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8",
+        "P9",
+        "M1",
+        "M2",
+        "M3",
+        "M4"
+      ],
+      "applicable_employment_types": [
+        "全职正式",
+        "试用期"
+      ],
+      "confidentiality": "公开",
+      "owner": "人力资源部",
+      "chapter_count": 5,
+      "article_count": 18,
+      "body_table_count": 1,
+      "scope_summary": "公司直接聘用的全职正式及试用期员工，涵盖劳动合同订立、变更、续订、解除及终止。",
+      "preparation": "底稿改编",
+      "source_topics": [
+        "劳动合同管理办法"
+      ],
+      "files": {
+        "md": "md/04_芒果科技劳动合同管理办法.md",
+        "docx": "docx/04_芒果科技劳动合同管理办法.docx"
+      },
+      "section_access": [
+        {
+          "chapter_start": 1,
+          "chapter_end": 5,
+          "article_start": 1,
+          "article_end": 18,
+          "confidentiality": "公开"
+        }
+      ],
+      "default_confidentiality": "公开"
+    },
+    {
+      "doc_id": "MG-HR-05",
+      "title": "芒果科技劳动用工管理规定",
+      "company": "芒果科技有限公司",
+      "version": "v2026.1",
+      "status": "现行有效",
+      "effective_date": "2026-01-01",
+      "expiry_date": "",
+      "applicable_cities": [
+        "北京",
+        "上海",
+        "深圳"
+      ],
+      "applicable_levels": [
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8",
+        "P9",
+        "M1",
+        "M2",
+        "M3",
+        "M4"
+      ],
+      "applicable_employment_types": [
+        "全职正式",
+        "试用期",
+        "实习",
+        "外包",
+        "劳务派遣"
+      ],
+      "confidentiality": "公开",
+      "owner": "人力资源部",
+      "chapter_count": 5,
+      "article_count": 17,
+      "body_table_count": 1,
+      "scope_summary": "全职正式、试用期、实习、派遣及外包均有对应的签约、管理及退出责任。公司P/M职级仅用于直接聘用岗位。",
+      "preparation": "底稿改编",
+      "source_topics": [
+        "劳动用工管理规定"
+      ],
+      "files": {
+        "md": "md/05_芒果科技劳动用工管理规定.md",
+        "docx": "docx/05_芒果科技劳动用工管理规定.docx"
+      },
+      "section_access": [
+        {
+          "chapter_start": 1,
+          "chapter_end": 5,
+          "article_start": 1,
+          "article_end": 17,
+          "confidentiality": "公开"
+        }
+      ],
+      "default_confidentiality": "公开"
+    },
+    {
+      "doc_id": "MG-HR-06",
+      "title": "芒果科技保险与住房公积金管理办法",
+      "company": "芒果科技有限公司",
+      "version": "v2026.1",
+      "status": "现行有效",
+      "effective_date": "2026-01-01",
+      "expiry_date": "",
+      "applicable_cities": [
+        "北京",
+        "上海",
+        "深圳"
+      ],
+      "applicable_levels": [
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8",
+        "P9",
+        "M1",
+        "M2",
+        "M3",
+        "M4"
+      ],
+      "applicable_employment_types": [
+        "全职正式",
+        "试用期"
+      ],
+      "confidentiality": "公开",
+      "owner": "人力资源部",
+      "chapter_count": 5,
+      "article_count": 16,
+      "body_table_count": 3,
+      "scope_summary": "全职正式及试用期员工按参保或缴存地办理。实习、外包和派遣人员不直接套用公司缴存比例及团体福利。",
+      "preparation": "底稿改编",
+      "source_topics": [
+        "保险与住房公积金管理办法"
+      ],
+      "files": {
+        "md": "md/06_芒果科技保险与住房公积金管理办法.md",
+        "docx": "docx/06_芒果科技保险与住房公积金管理办法.docx"
+      },
+      "section_access": [
+        {
+          "chapter_start": 1,
+          "chapter_end": 5,
+          "article_start": 1,
+          "article_end": 16,
+          "confidentiality": "公开"
+        }
+      ],
+      "default_confidentiality": "公开"
+    },
+    {
+      "doc_id": "MG-HR-07",
+      "title": "芒果科技员工绩效管理办法",
+      "company": "芒果科技有限公司",
+      "version": "v2026.1",
+      "status": "现行有效",
+      "effective_date": "2026-01-01",
+      "expiry_date": "",
+      "applicable_cities": [
+        "北京",
+        "上海",
+        "深圳"
+      ],
+      "applicable_levels": [
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8",
+        "P9",
+        "M1",
+        "M2",
+        "M3",
+        "M4"
+      ],
+      "applicable_employment_types": [
+        "全职正式",
+        "试用期"
+      ],
+      "confidentiality": "公开",
+      "owner": "人力资源部",
+      "chapter_count": 4,
+      "article_count": 15,
+      "body_table_count": 2,
+      "scope_summary": "全职正式和试用期员工参加目标管理。年度评级按转正状态及90日在岗观察条件核定，观察不足记N。",
+      "preparation": "底稿改编",
+      "source_topics": [
+        "员工绩效管理办法"
+      ],
+      "files": {
+        "md": "md/07_芒果科技员工绩效管理办法.md",
+        "docx": "docx/07_芒果科技员工绩效管理办法.docx"
+      },
+      "section_access": [
+        {
+          "chapter_start": 1,
+          "chapter_end": 4,
+          "article_start": 1,
+          "article_end": 15,
+          "confidentiality": "公开"
+        }
+      ],
+      "default_confidentiality": "公开"
+    },
+    {
+      "doc_id": "MG-HR-08",
+      "title": "芒果科技职位体系管理办法",
+      "company": "芒果科技有限公司",
+      "version": "v2026.1",
+      "status": "现行有效",
+      "effective_date": "2026-01-01",
+      "expiry_date": "",
+      "applicable_cities": [
+        "北京",
+        "上海",
+        "深圳"
+      ],
+      "applicable_levels": [
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8",
+        "P9",
+        "M1",
+        "M2",
+        "M3",
+        "M4"
+      ],
+      "applicable_employment_types": [
+        "全职正式",
+        "试用期"
+      ],
+      "confidentiality": "公开",
+      "owner": "人力资源部",
+      "chapter_count": 4,
+      "article_count": 15,
+      "body_table_count": 3,
+      "scope_summary": "全职正式及试用期劳动合同岗位适用P3–P9、M1–M4。实习、派遣、外包不授予公司正式职级。",
+      "preparation": "底稿改编",
+      "source_topics": [
+        "职位体系管理办法"
+      ],
+      "files": {
+        "md": "md/08_芒果科技职位体系管理办法.md",
+        "docx": "docx/08_芒果科技职位体系管理办法.docx"
+      },
+      "section_access": [
+        {
+          "chapter_start": 1,
+          "chapter_end": 4,
+          "article_start": 1,
+          "article_end": 15,
+          "confidentiality": "公开"
+        }
+      ],
+      "default_confidentiality": "公开"
+    },
+    {
+      "doc_id": "MG-HR-09",
+      "title": "芒果科技职业发展与教育培训管理办法",
+      "company": "芒果科技有限公司",
+      "version": "v2026.1",
+      "status": "现行有效",
+      "effective_date": "2026-01-01",
+      "expiry_date": "",
+      "applicable_cities": [
+        "北京",
+        "上海",
+        "深圳"
+      ],
+      "applicable_levels": [
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8",
+        "P9",
+        "M1",
+        "M2",
+        "M3",
+        "M4"
+      ],
+      "applicable_employment_types": [
+        "全职正式",
+        "试用期",
+        "实习",
+        "外包",
+        "劳务派遣"
+      ],
+      "confidentiality": "公开",
+      "owner": "人力资源部",
+      "chapter_count": 5,
+      "article_count": 18,
+      "body_table_count": 2,
+      "scope_summary": "全职正式员工适用发展评审和培训。试用期参加辅导培训，实习参加实践学习，派遣参加现场和岗位必需培训，外包参加进场安全、保密与权限培训。",
+      "preparation": "合并改编",
+      "source_topics": [
+        "职业发展管理办法",
+        "员工教育培训管理办法"
+      ],
+      "files": {
+        "md": "md/09_芒果科技职业发展与教育培训管理办法.md",
+        "docx": "docx/09_芒果科技职业发展与教育培训管理办法.docx"
+      },
+      "section_access": [
+        {
+          "chapter_start": 1,
+          "chapter_end": 5,
+          "article_start": 1,
+          "article_end": 18,
+          "confidentiality": "公开"
+        }
+      ],
+      "default_confidentiality": "公开"
+    }
+  ],
+  "history_documents": [
+    {
+      "doc_id": "MG-HR-01",
+      "title": "芒果科技员工考勤与休假管理办法",
+      "company": "芒果科技有限公司",
+      "version": "v2025.1",
+      "status": "历史版本",
+      "effective_date": "2025-01-01",
+      "expiry_date": "2025-12-31",
+      "applicable_cities": [
+        "北京",
+        "上海",
+        "深圳"
+      ],
+      "applicable_levels": [
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8",
+        "P9",
+        "M1",
+        "M2",
+        "M3",
+        "M4"
+      ],
+      "applicable_employment_types": [
+        "全职正式",
+        "试用期",
+        "实习",
+        "外包",
+        "劳务派遣"
+      ],
+      "confidentiality": "公开",
+      "owner": "人力资源部",
+      "chapter_count": 5,
+      "article_count": 20,
+      "body_table_count": 4,
+      "scope_summary": "全职正式和试用期适用全部工时、假期与结算条款。实习按协议登记，派遣由双方核对现场考勤，外包仅涉及出入与安全记录。",
+      "preparation": "底稿改编",
+      "source_topics": [
+        "员工考勤与休假管理办法"
+      ],
+      "files": {
+        "md": "history/md/01_芒果科技员工考勤与休假管理办法_v2025.1.md",
+        "docx": "history/docx/01_芒果科技员工考勤与休假管理办法_v2025.1.docx"
+      },
+      "section_access": [
+        {
+          "chapter_start": 1,
+          "chapter_end": 5,
+          "article_start": 1,
+          "article_end": 20,
+          "confidentiality": "公开"
+        }
+      ],
+      "default_confidentiality": "公开",
+      "superseded_by": "v2026.1",
+      "diff_summary_vs_current": [
+        {
+          "article": "第十一条",
+          "historical": "每学年可申请一次",
+          "current": "每学期可申请一次"
+        },
+        {
+          "article": "第十二条",
+          "historical": "申请1个工作日带薪探亲路程假",
+          "current": "申请2个工作日带薪探亲路程假"
+        },
+        {
+          "article": "第二十条",
+          "historical": "自2025年1月1日起施行",
+          "current": "自2026年1月1日起施行"
+        }
+      ]
+    },
+    {
+      "doc_id": "MG-HR-02",
+      "title": "芒果科技薪酬管理办法",
+      "company": "芒果科技有限公司",
+      "version": "v2025.1",
+      "status": "历史版本",
+      "effective_date": "2025-01-01",
+      "expiry_date": "2025-12-31",
+      "applicable_cities": [
+        "北京",
+        "上海",
+        "深圳"
+      ],
+      "applicable_levels": [
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8",
+        "P9",
+        "M1",
+        "M2",
+        "M3",
+        "M4"
+      ],
+      "applicable_employment_types": [
+        "全职正式",
+        "试用期"
+      ],
+      "confidentiality": "机密（管理层及HR）",
+      "owner": "人力资源部",
+      "chapter_count": 6,
+      "article_count": 20,
+      "body_table_count": 2,
+      "scope_summary": "全职正式和试用期员工适用定薪、奖金、调薪及发薪规则。实习、外包和派遣不套用公司薪档。",
+      "preparation": "底稿改编",
+      "source_topics": [
+        "薪酬管理办法"
+      ],
+      "files": {
+        "md": "history/md/02_芒果科技薪酬管理办法_v2025.1.md",
+        "docx": "history/docx/02_芒果科技薪酬管理办法_v2025.1.docx"
+      },
+      "section_access": [
+        {
+          "chapter_start": 1,
+          "chapter_end": 4,
+          "article_start": 1,
+          "article_end": 15,
+          "confidentiality": "公开"
+        },
+        {
+          "chapter_start": 5,
+          "chapter_end": 5,
+          "article_start": 16,
+          "article_end": 18,
+          "confidentiality": "机密（管理层及HR）"
+        },
+        {
+          "chapter_start": 6,
+          "chapter_end": 6,
+          "article_start": 19,
+          "article_end": 20,
+          "confidentiality": "公开"
+        }
+      ],
+      "default_confidentiality": "公开",
+      "superseded_by": "v2026.1",
+      "diff_summary_vs_current": [
+        {
+          "article": "第九条",
+          "historical": "工作至22:30及以后",
+          "current": "工作至22:00及以后"
+        },
+        {
+          "article": "第十五条",
+          "historical": "经办人于7个工作日内反馈核算过程",
+          "current": "经办人于5个工作日内反馈核算过程"
+        },
+        {
+          "article": "第二十条",
+          "historical": "自2025年1月1日起施行",
+          "current": "自2026年1月1日起施行"
+        }
+      ]
+    },
+    {
+      "doc_id": "MG-HR-03",
+      "title": "芒果科技差旅与报销管理办法",
+      "company": "芒果科技有限公司",
+      "version": "v2025.1",
+      "status": "历史版本",
+      "effective_date": "2025-01-01",
+      "expiry_date": "2025-12-31",
+      "applicable_cities": [
+        "北京",
+        "上海",
+        "深圳"
+      ],
+      "applicable_levels": [
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8",
+        "P9",
+        "M1",
+        "M2",
+        "M3",
+        "M4"
+      ],
+      "applicable_employment_types": [
+        "全职正式",
+        "试用期",
+        "实习"
+      ],
+      "confidentiality": "公开",
+      "owner": "人力资源部",
+      "chapter_count": 5,
+      "article_count": 17,
+      "body_table_count": 5,
+      "scope_summary": "全职正式及试用期按职级档执行，经批准随行的实习生适用基础档。外包和派遣按各自协议由用人单位或服务商结算。",
+      "preparation": "新编",
+      "source_topics": [],
+      "files": {
+        "md": "history/md/03_芒果科技差旅与报销管理办法_v2025.1.md",
+        "docx": "history/docx/03_芒果科技差旅与报销管理办法_v2025.1.docx"
+      },
+      "section_access": [
+        {
+          "chapter_start": 1,
+          "chapter_end": 5,
+          "article_start": 1,
+          "article_end": 17,
+          "confidentiality": "公开"
+        }
+      ],
+      "default_confidentiality": "公开",
+      "superseded_by": "v2026.1",
+      "diff_summary_vs_current": [
+        {
+          "article": "第八条",
+          "historical": "每人每单程最高120元",
+          "current": "每人每单程最高150元"
+        },
+        {
+          "article": "第十三条",
+          "historical": "出差结束后15个工作日内提交",
+          "current": "出差结束后10个工作日内提交"
+        },
+        {
+          "article": "第十七条",
+          "historical": "自2025年1月1日起施行",
+          "current": "自2026年1月1日起施行"
+        }
+      ]
+    }
+  ]
+}

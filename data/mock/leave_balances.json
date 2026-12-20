@@ -1,0 +1,1508 @@
+{
+  "is_synthetic": true,
+  "as_of_date": "2026-12-01",
+  "random_seed": 20261201,
+  "data_note": "余额仅为本公司直接聘用劳动关系台账。入职折算含首尾日，以年末为止；完整年度按基准日已核定工龄档记账。合成样本未设年假排除情形、跨年结转或额外福利年假。家长会次数按现行主条款跨学期累计。",
+  "leave_balances": [
+    {
+      "emp_id": "EMP-0001",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 1,
+        "used_days": 0,
+        "remaining_days": 1,
+        "calc_note": "2026-09-01入职折算floor(122/365×5)=1天。"
+      },
+      "sick_leave_used_days": 0,
+      "parent_meeting_used_count": 0,
+      "home_visit_travel_used_days": 0
+    },
+    {
+      "emp_id": "EMP-0002",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 5,
+        "used_days": 2,
+        "remaining_days": 3,
+        "calc_note": "累计工龄6年，对应全年5天。"
+      },
+      "sick_leave_used_days": 4,
+      "parent_meeting_used_count": 1,
+      "home_visit_travel_used_days": 1
+    },
+    {
+      "emp_id": "EMP-0003",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 10,
+        "used_days": 4,
+        "remaining_days": 6,
+        "calc_note": "累计工龄12年，对应全年10天。"
+      },
+      "sick_leave_used_days": 2,
+      "parent_meeting_used_count": 1,
+      "home_visit_travel_used_days": 1
+    },
+    {
+      "emp_id": "EMP-0004",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 10,
+        "used_days": 3,
+        "remaining_days": 7,
+        "calc_note": "累计工龄10年，对应全年10天。"
+      },
+      "sick_leave_used_days": 1,
+      "parent_meeting_used_count": 0,
+      "home_visit_travel_used_days": 2
+    },
+    {
+      "emp_id": "EMP-0005",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": false,
+        "entitlement_days": 0,
+        "used_days": 0,
+        "remaining_days": 0,
+        "calc_note": "不计入本公司年假余额。按实习协议办理。"
+      },
+      "sick_leave_used_days": null,
+      "parent_meeting_used_count": null,
+      "home_visit_travel_used_days": null
+    },
+    {
+      "emp_id": "EMP-0006",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": false,
+        "entitlement_days": 0,
+        "used_days": 0,
+        "remaining_days": 0,
+        "calc_note": "不计入本公司年假余额。由派遣单位与用工单位依法协调。"
+      },
+      "sick_leave_used_days": null,
+      "parent_meeting_used_count": null,
+      "home_visit_travel_used_days": null
+    },
+    {
+      "emp_id": "EMP-0007",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": false,
+        "entitlement_days": 0,
+        "used_days": 0,
+        "remaining_days": 0,
+        "calc_note": "不计入本公司年假余额。由服务商安排。"
+      },
+      "sick_leave_used_days": null,
+      "parent_meeting_used_count": null,
+      "home_visit_travel_used_days": null
+    },
+    {
+      "emp_id": "EMP-0008",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 15,
+        "used_days": 8.0,
+        "remaining_days": 7.0,
+        "calc_note": "累计工龄23年，对应全年15天。"
+      },
+      "sick_leave_used_days": 3,
+      "parent_meeting_used_count": 1,
+      "home_visit_travel_used_days": 2
+    },
+    {
+      "emp_id": "EMP-0009",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 15,
+        "used_days": 15.0,
+        "remaining_days": 0.0,
+        "calc_note": "累计工龄20.88年，对应全年15天。"
+      },
+      "sick_leave_used_days": 3,
+      "parent_meeting_used_count": 0,
+      "home_visit_travel_used_days": 2
+    },
+    {
+      "emp_id": "EMP-0010",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 10,
+        "used_days": 7.0,
+        "remaining_days": 3.0,
+        "calc_note": "累计工龄14.39年，对应全年10天。"
+      },
+      "sick_leave_used_days": 6,
+      "parent_meeting_used_count": 1,
+      "home_visit_travel_used_days": 0
+    },
+    {
+      "emp_id": "EMP-0011",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 10,
+        "used_days": 8.5,
+        "remaining_days": 1.5,
+        "calc_note": "累计工龄16.83年，对应全年10天。"
+      },
+      "sick_leave_used_days": 2,
+      "parent_meeting_used_count": 1,
+      "home_visit_travel_used_days": 2
+    },
+    {
+      "emp_id": "EMP-0012",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": false,
+        "entitlement_days": 0,
+        "used_days": 0.0,
+        "remaining_days": 0.0,
+        "calc_note": "不计入本公司年假余额。按实习协议办理。"
+      },
+      "sick_leave_used_days": null,
+      "parent_meeting_used_count": null,
+      "home_visit_travel_used_days": null
+    },
+    {
+      "emp_id": "EMP-0013",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 5,
+        "used_days": 1.5,
+        "remaining_days": 3.5,
+        "calc_note": "累计工龄6.78年，对应全年5天。"
+      },
+      "sick_leave_used_days": 6,
+      "parent_meeting_used_count": 1,
+      "home_visit_travel_used_days": 0
+    },
+    {
+      "emp_id": "EMP-0014",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 10,
+        "used_days": 10.0,
+        "remaining_days": 0.0,
+        "calc_note": "累计工龄14.91年，对应全年10天。"
+      },
+      "sick_leave_used_days": 3,
+      "parent_meeting_used_count": 0,
+      "home_visit_travel_used_days": 1
+    },
+    {
+      "emp_id": "EMP-0015",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": false,
+        "entitlement_days": 0,
+        "used_days": 0.0,
+        "remaining_days": 0.0,
+        "calc_note": "不计入本公司年假余额。按实习协议办理。"
+      },
+      "sick_leave_used_days": null,
+      "parent_meeting_used_count": null,
+      "home_visit_travel_used_days": null
+    },
+    {
+      "emp_id": "EMP-0016",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 5,
+        "used_days": 1.5,
+        "remaining_days": 3.5,
+        "calc_note": "累计工龄8.13年，对应全年5天。"
+      },
+      "sick_leave_used_days": 1,
+      "parent_meeting_used_count": 0,
+      "home_visit_travel_used_days": 0
+    },
+    {
+      "emp_id": "EMP-0017",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": false,
+        "entitlement_days": 0,
+        "used_days": 0.0,
+        "remaining_days": 0.0,
+        "calc_note": "不计入本公司年假余额。按实习协议办理。"
+      },
+      "sick_leave_used_days": null,
+      "parent_meeting_used_count": null,
+      "home_visit_travel_used_days": null
+    },
+    {
+      "emp_id": "EMP-0018",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 10,
+        "used_days": 5.5,
+        "remaining_days": 4.5,
+        "calc_note": "累计工龄11.93年，对应全年10天。"
+      },
+      "sick_leave_used_days": 7,
+      "parent_meeting_used_count": 1,
+      "home_visit_travel_used_days": 1
+    },
+    {
+      "emp_id": "EMP-0019",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 10,
+        "used_days": 8.0,
+        "remaining_days": 2.0,
+        "calc_note": "累计工龄18.63年，对应全年10天。"
+      },
+      "sick_leave_used_days": 5,
+      "parent_meeting_used_count": 1,
+      "home_visit_travel_used_days": 0
+    },
+    {
+      "emp_id": "EMP-0020",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 5,
+        "used_days": 3.5,
+        "remaining_days": 1.5,
+        "calc_note": "累计工龄7.99年，对应全年5天。"
+      },
+      "sick_leave_used_days": 0,
+      "parent_meeting_used_count": 1,
+      "home_visit_travel_used_days": 2
+    },
+    {
+      "emp_id": "EMP-0021",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 5,
+        "used_days": 1.0,
+        "remaining_days": 4.0,
+        "calc_note": "累计工龄9.63年，对应全年5天。"
+      },
+      "sick_leave_used_days": 4,
+      "parent_meeting_used_count": 2,
+      "home_visit_travel_used_days": 1
+    },
+    {
+      "emp_id": "EMP-0022",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 10,
+        "used_days": 6.0,
+        "remaining_days": 4.0,
+        "calc_note": "累计工龄13.18年，对应全年10天。"
+      },
+      "sick_leave_used_days": 3,
+      "parent_meeting_used_count": 0,
+      "home_visit_travel_used_days": 1
+    },
+    {
+      "emp_id": "EMP-0023",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 5,
+        "used_days": 1.5,
+        "remaining_days": 3.5,
+        "calc_note": "累计工龄8.19年，对应全年5天。"
+      },
+      "sick_leave_used_days": 5,
+      "parent_meeting_used_count": 2,
+      "home_visit_travel_used_days": 0
+    },
+    {
+      "emp_id": "EMP-0024",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 1,
+        "used_days": 0.5,
+        "remaining_days": 0.5,
+        "calc_note": "2026-10-01入职折算floor(92/365×5)=1天。"
+      },
+      "sick_leave_used_days": 1,
+      "parent_meeting_used_count": 0,
+      "home_visit_travel_used_days": 0
+    },
+    {
+      "emp_id": "EMP-0025",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 10,
+        "used_days": 6.0,
+        "remaining_days": 4.0,
+        "calc_note": "累计工龄13.36年，对应全年10天。"
+      },
+      "sick_leave_used_days": 1,
+      "parent_meeting_used_count": 1,
+      "home_visit_travel_used_days": 1
+    },
+    {
+      "emp_id": "EMP-0026",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": false,
+        "entitlement_days": 0,
+        "used_days": 0.0,
+        "remaining_days": 0.0,
+        "calc_note": "不计入本公司年假余额。按实习协议办理。"
+      },
+      "sick_leave_used_days": null,
+      "parent_meeting_used_count": null,
+      "home_visit_travel_used_days": null
+    },
+    {
+      "emp_id": "EMP-0027",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 5,
+        "used_days": 2.5,
+        "remaining_days": 2.5,
+        "calc_note": "累计工龄7.16年，对应全年5天。"
+      },
+      "sick_leave_used_days": 5,
+      "parent_meeting_used_count": 0,
+      "home_visit_travel_used_days": 1
+    },
+    {
+      "emp_id": "EMP-0028",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 0,
+        "used_days": 0.0,
+        "remaining_days": 0.0,
+        "calc_note": "2026-10-30入职折算floor(63/365×5)=0天。"
+      },
+      "sick_leave_used_days": 1,
+      "parent_meeting_used_count": 0,
+      "home_visit_travel_used_days": 0
+    },
+    {
+      "emp_id": "EMP-0029",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": false,
+        "entitlement_days": 0,
+        "used_days": 0.0,
+        "remaining_days": 0.0,
+        "calc_note": "尚未连续工作满12个月。"
+      },
+      "sick_leave_used_days": 6,
+      "parent_meeting_used_count": 0,
+      "home_visit_travel_used_days": 0
+    },
+    {
+      "emp_id": "EMP-0030",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 15,
+        "used_days": 12.5,
+        "remaining_days": 2.5,
+        "calc_note": "累计工龄23.57年，对应全年15天。"
+      },
+      "sick_leave_used_days": 2,
+      "parent_meeting_used_count": 1,
+      "home_visit_travel_used_days": 0
+    },
+    {
+      "emp_id": "EMP-0031",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": false,
+        "entitlement_days": 0,
+        "used_days": 0.0,
+        "remaining_days": 0.0,
+        "calc_note": "不计入本公司年假余额。按实习协议办理。"
+      },
+      "sick_leave_used_days": null,
+      "parent_meeting_used_count": null,
+      "home_visit_travel_used_days": null
+    },
+    {
+      "emp_id": "EMP-0032",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 10,
+        "used_days": 9.5,
+        "remaining_days": 0.5,
+        "calc_note": "累计工龄14.79年，对应全年10天。"
+      },
+      "sick_leave_used_days": 4,
+      "parent_meeting_used_count": 2,
+      "home_visit_travel_used_days": 0
+    },
+    {
+      "emp_id": "EMP-0033",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 10,
+        "used_days": 0.5,
+        "remaining_days": 9.5,
+        "calc_note": "累计工龄14.16年，对应全年10天。"
+      },
+      "sick_leave_used_days": 3,
+      "parent_meeting_used_count": 1,
+      "home_visit_travel_used_days": 1
+    },
+    {
+      "emp_id": "EMP-0034",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": false,
+        "entitlement_days": 0,
+        "used_days": 0.0,
+        "remaining_days": 0.0,
+        "calc_note": "不计入本公司年假余额。由派遣单位与用工单位依法协调。"
+      },
+      "sick_leave_used_days": null,
+      "parent_meeting_used_count": null,
+      "home_visit_travel_used_days": null
+    },
+    {
+      "emp_id": "EMP-0035",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 1,
+        "used_days": 1.0,
+        "remaining_days": 0.0,
+        "calc_note": "2026-09-26入职折算floor(97/365×5)=1天。"
+      },
+      "sick_leave_used_days": 0,
+      "parent_meeting_used_count": 0,
+      "home_visit_travel_used_days": 0
+    },
+    {
+      "emp_id": "EMP-0036",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 5,
+        "used_days": 0.0,
+        "remaining_days": 5.0,
+        "calc_note": "累计工龄6.73年，对应全年5天。"
+      },
+      "sick_leave_used_days": 5,
+      "parent_meeting_used_count": 2,
+      "home_visit_travel_used_days": 1
+    },
+    {
+      "emp_id": "EMP-0037",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 5,
+        "used_days": 3.0,
+        "remaining_days": 2.0,
+        "calc_note": "累计工龄2.98年，对应全年5天。"
+      },
+      "sick_leave_used_days": 0,
+      "parent_meeting_used_count": 2,
+      "home_visit_travel_used_days": 0
+    },
+    {
+      "emp_id": "EMP-0038",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": false,
+        "entitlement_days": 0,
+        "used_days": 0.0,
+        "remaining_days": 0.0,
+        "calc_note": "不计入本公司年假余额。由派遣单位与用工单位依法协调。"
+      },
+      "sick_leave_used_days": null,
+      "parent_meeting_used_count": null,
+      "home_visit_travel_used_days": null
+    },
+    {
+      "emp_id": "EMP-0039",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": false,
+        "entitlement_days": 0,
+        "used_days": 0.0,
+        "remaining_days": 0.0,
+        "calc_note": "不计入本公司年假余额。由服务商安排。"
+      },
+      "sick_leave_used_days": null,
+      "parent_meeting_used_count": null,
+      "home_visit_travel_used_days": null
+    },
+    {
+      "emp_id": "EMP-0040",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": false,
+        "entitlement_days": 0,
+        "used_days": 0.0,
+        "remaining_days": 0.0,
+        "calc_note": "不计入本公司年假余额。由派遣单位与用工单位依法协调。"
+      },
+      "sick_leave_used_days": null,
+      "parent_meeting_used_count": null,
+      "home_visit_travel_used_days": null
+    },
+    {
+      "emp_id": "EMP-0041",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 10,
+        "used_days": 9.5,
+        "remaining_days": 0.5,
+        "calc_note": "累计工龄13.26年，对应全年10天。"
+      },
+      "sick_leave_used_days": 8,
+      "parent_meeting_used_count": 1,
+      "home_visit_travel_used_days": 1
+    },
+    {
+      "emp_id": "EMP-0042",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 5,
+        "used_days": 0.5,
+        "remaining_days": 4.5,
+        "calc_note": "累计工龄5.09年，对应全年5天。"
+      },
+      "sick_leave_used_days": 8,
+      "parent_meeting_used_count": 2,
+      "home_visit_travel_used_days": 0
+    },
+    {
+      "emp_id": "EMP-0043",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": false,
+        "entitlement_days": 0,
+        "used_days": 0.0,
+        "remaining_days": 0.0,
+        "calc_note": "不计入本公司年假余额。由派遣单位与用工单位依法协调。"
+      },
+      "sick_leave_used_days": null,
+      "parent_meeting_used_count": null,
+      "home_visit_travel_used_days": null
+    },
+    {
+      "emp_id": "EMP-0044",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": false,
+        "entitlement_days": 0,
+        "used_days": 0.0,
+        "remaining_days": 0.0,
+        "calc_note": "不计入本公司年假余额。由派遣单位与用工单位依法协调。"
+      },
+      "sick_leave_used_days": null,
+      "parent_meeting_used_count": null,
+      "home_visit_travel_used_days": null
+    },
+    {
+      "emp_id": "EMP-0045",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 10,
+        "used_days": 0.5,
+        "remaining_days": 9.5,
+        "calc_note": "累计工龄16.49年，对应全年10天。"
+      },
+      "sick_leave_used_days": 4,
+      "parent_meeting_used_count": 1,
+      "home_visit_travel_used_days": 0
+    },
+    {
+      "emp_id": "EMP-0046",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 15,
+        "used_days": 15.0,
+        "remaining_days": 0.0,
+        "calc_note": "累计工龄21.43年，对应全年15天。"
+      },
+      "sick_leave_used_days": 6,
+      "parent_meeting_used_count": 2,
+      "home_visit_travel_used_days": 1
+    },
+    {
+      "emp_id": "EMP-0047",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": false,
+        "entitlement_days": 0,
+        "used_days": 0.0,
+        "remaining_days": 0.0,
+        "calc_note": "不计入本公司年假余额。按实习协议办理。"
+      },
+      "sick_leave_used_days": null,
+      "parent_meeting_used_count": null,
+      "home_visit_travel_used_days": null
+    },
+    {
+      "emp_id": "EMP-0048",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 10,
+        "used_days": 1.0,
+        "remaining_days": 9.0,
+        "calc_note": "累计工龄18.94年，对应全年10天。"
+      },
+      "sick_leave_used_days": 3,
+      "parent_meeting_used_count": 1,
+      "home_visit_travel_used_days": 2
+    },
+    {
+      "emp_id": "EMP-0049",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 10,
+        "used_days": 2.0,
+        "remaining_days": 8.0,
+        "calc_note": "累计工龄12.03年，对应全年10天。"
+      },
+      "sick_leave_used_days": 5,
+      "parent_meeting_used_count": 0,
+      "home_visit_travel_used_days": 1
+    },
+    {
+      "emp_id": "EMP-0050",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 1,
+        "used_days": 0.0,
+        "remaining_days": 1.0,
+        "calc_note": "2026-09-23入职折算floor(100/365×5)=1天。"
+      },
+      "sick_leave_used_days": 8,
+      "parent_meeting_used_count": 1,
+      "home_visit_travel_used_days": 0
+    },
+    {
+      "emp_id": "EMP-0051",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 10,
+        "used_days": 10.0,
+        "remaining_days": 0.0,
+        "calc_note": "累计工龄11.79年，对应全年10天。"
+      },
+      "sick_leave_used_days": 6,
+      "parent_meeting_used_count": 0,
+      "home_visit_travel_used_days": 0
+    },
+    {
+      "emp_id": "EMP-0052",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 5,
+        "used_days": 0.5,
+        "remaining_days": 4.5,
+        "calc_note": "累计工龄5.41年，对应全年5天。"
+      },
+      "sick_leave_used_days": 4,
+      "parent_meeting_used_count": 2,
+      "home_visit_travel_used_days": 0
+    },
+    {
+      "emp_id": "EMP-0053",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 15,
+        "used_days": 9.0,
+        "remaining_days": 6.0,
+        "calc_note": "累计工龄22.91年，对应全年15天。"
+      },
+      "sick_leave_used_days": 5,
+      "parent_meeting_used_count": 2,
+      "home_visit_travel_used_days": 1
+    },
+    {
+      "emp_id": "EMP-0054",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": false,
+        "entitlement_days": 0,
+        "used_days": 0.0,
+        "remaining_days": 0.0,
+        "calc_note": "不计入本公司年假余额。由服务商安排。"
+      },
+      "sick_leave_used_days": null,
+      "parent_meeting_used_count": null,
+      "home_visit_travel_used_days": null
+    },
+    {
+      "emp_id": "EMP-0055",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 1,
+        "used_days": 0.0,
+        "remaining_days": 1.0,
+        "calc_note": "2026-10-16入职折算floor(77/365×5)=1天。"
+      },
+      "sick_leave_used_days": 7,
+      "parent_meeting_used_count": 0,
+      "home_visit_travel_used_days": 0
+    },
+    {
+      "emp_id": "EMP-0056",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 10,
+        "used_days": 7.5,
+        "remaining_days": 2.5,
+        "calc_note": "累计工龄15.14年，对应全年10天。"
+      },
+      "sick_leave_used_days": 5,
+      "parent_meeting_used_count": 2,
+      "home_visit_travel_used_days": 1
+    },
+    {
+      "emp_id": "EMP-0057",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 10,
+        "used_days": 8.5,
+        "remaining_days": 1.5,
+        "calc_note": "累计工龄11.49年，对应全年10天。"
+      },
+      "sick_leave_used_days": 6,
+      "parent_meeting_used_count": 2,
+      "home_visit_travel_used_days": 0
+    },
+    {
+      "emp_id": "EMP-0058",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": false,
+        "entitlement_days": 0,
+        "used_days": 0.0,
+        "remaining_days": 0.0,
+        "calc_note": "不计入本公司年假余额。由服务商安排。"
+      },
+      "sick_leave_used_days": null,
+      "parent_meeting_used_count": null,
+      "home_visit_travel_used_days": null
+    },
+    {
+      "emp_id": "EMP-0059",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 10,
+        "used_days": 5.5,
+        "remaining_days": 4.5,
+        "calc_note": "累计工龄12.32年，对应全年10天。"
+      },
+      "sick_leave_used_days": 8,
+      "parent_meeting_used_count": 0,
+      "home_visit_travel_used_days": 1
+    },
+    {
+      "emp_id": "EMP-0060",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 1,
+        "used_days": 0.0,
+        "remaining_days": 1.0,
+        "calc_note": "2026-10-08入职折算floor(85/365×5)=1天。"
+      },
+      "sick_leave_used_days": 2,
+      "parent_meeting_used_count": 0,
+      "home_visit_travel_used_days": 0
+    },
+    {
+      "emp_id": "EMP-0061",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": false,
+        "entitlement_days": 0,
+        "used_days": 0.0,
+        "remaining_days": 0.0,
+        "calc_note": "不计入本公司年假余额。按实习协议办理。"
+      },
+      "sick_leave_used_days": null,
+      "parent_meeting_used_count": null,
+      "home_visit_travel_used_days": null
+    },
+    {
+      "emp_id": "EMP-0062",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 10,
+        "used_days": 6.0,
+        "remaining_days": 4.0,
+        "calc_note": "累计工龄10.13年，对应全年10天。"
+      },
+      "sick_leave_used_days": 1,
+      "parent_meeting_used_count": 1,
+      "home_visit_travel_used_days": 1
+    },
+    {
+      "emp_id": "EMP-0063",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 10,
+        "used_days": 5.0,
+        "remaining_days": 5.0,
+        "calc_note": "累计工龄10.04年，对应全年10天。"
+      },
+      "sick_leave_used_days": 2,
+      "parent_meeting_used_count": 0,
+      "home_visit_travel_used_days": 2
+    },
+    {
+      "emp_id": "EMP-0064",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 10,
+        "used_days": 6.0,
+        "remaining_days": 4.0,
+        "calc_note": "累计工龄12.38年，对应全年10天。"
+      },
+      "sick_leave_used_days": 1,
+      "parent_meeting_used_count": 2,
+      "home_visit_travel_used_days": 1
+    },
+    {
+      "emp_id": "EMP-0065",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 0,
+        "used_days": 0.0,
+        "remaining_days": 0.0,
+        "calc_note": "2026-10-21入职折算floor(72/365×5)=0天。"
+      },
+      "sick_leave_used_days": 0,
+      "parent_meeting_used_count": 1,
+      "home_visit_travel_used_days": 0
+    },
+    {
+      "emp_id": "EMP-0066",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 1,
+        "used_days": 1.0,
+        "remaining_days": 0.0,
+        "calc_note": "2026-10-17入职折算floor(76/365×5)=1天。"
+      },
+      "sick_leave_used_days": 5,
+      "parent_meeting_used_count": 0,
+      "home_visit_travel_used_days": 0
+    },
+    {
+      "emp_id": "EMP-0067",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 10,
+        "used_days": 0.5,
+        "remaining_days": 9.5,
+        "calc_note": "累计工龄12.89年，对应全年10天。"
+      },
+      "sick_leave_used_days": 2,
+      "parent_meeting_used_count": 2,
+      "home_visit_travel_used_days": 0
+    },
+    {
+      "emp_id": "EMP-0068",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 5,
+        "used_days": 0.0,
+        "remaining_days": 5.0,
+        "calc_note": "累计工龄8.35年，对应全年5天。"
+      },
+      "sick_leave_used_days": 5,
+      "parent_meeting_used_count": 1,
+      "home_visit_travel_used_days": 0
+    },
+    {
+      "emp_id": "EMP-0069",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 5,
+        "used_days": 4.5,
+        "remaining_days": 0.5,
+        "calc_note": "累计工龄7.68年，对应全年5天。"
+      },
+      "sick_leave_used_days": 1,
+      "parent_meeting_used_count": 0,
+      "home_visit_travel_used_days": 0
+    },
+    {
+      "emp_id": "EMP-0070",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": false,
+        "entitlement_days": 0,
+        "used_days": 0.0,
+        "remaining_days": 0.0,
+        "calc_note": "不计入本公司年假余额。由服务商安排。"
+      },
+      "sick_leave_used_days": null,
+      "parent_meeting_used_count": null,
+      "home_visit_travel_used_days": null
+    },
+    {
+      "emp_id": "EMP-0071",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 10,
+        "used_days": 2.5,
+        "remaining_days": 7.5,
+        "calc_note": "累计工龄15.15年，对应全年10天。"
+      },
+      "sick_leave_used_days": 8,
+      "parent_meeting_used_count": 1,
+      "home_visit_travel_used_days": 0
+    },
+    {
+      "emp_id": "EMP-0072",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 5,
+        "used_days": 5.0,
+        "remaining_days": 0.0,
+        "calc_note": "累计工龄8.83年，对应全年5天。"
+      },
+      "sick_leave_used_days": 2,
+      "parent_meeting_used_count": 0,
+      "home_visit_travel_used_days": 2
+    },
+    {
+      "emp_id": "EMP-0073",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 5,
+        "used_days": 4.0,
+        "remaining_days": 1.0,
+        "calc_note": "累计工龄5.16年，对应全年5天。"
+      },
+      "sick_leave_used_days": 6,
+      "parent_meeting_used_count": 1,
+      "home_visit_travel_used_days": 2
+    },
+    {
+      "emp_id": "EMP-0074",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 10,
+        "used_days": 6.5,
+        "remaining_days": 3.5,
+        "calc_note": "累计工龄16.45年，对应全年10天。"
+      },
+      "sick_leave_used_days": 7,
+      "parent_meeting_used_count": 2,
+      "home_visit_travel_used_days": 0
+    },
+    {
+      "emp_id": "EMP-0075",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 1,
+        "used_days": 0.5,
+        "remaining_days": 0.5,
+        "calc_note": "2026-10-03入职折算floor(90/365×5)=1天。"
+      },
+      "sick_leave_used_days": 6,
+      "parent_meeting_used_count": 0,
+      "home_visit_travel_used_days": 0
+    },
+    {
+      "emp_id": "EMP-0076",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 15,
+        "used_days": 9.0,
+        "remaining_days": 6.0,
+        "calc_note": "累计工龄20.01年，对应全年15天。"
+      },
+      "sick_leave_used_days": 7,
+      "parent_meeting_used_count": 2,
+      "home_visit_travel_used_days": 2
+    },
+    {
+      "emp_id": "EMP-0077",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 1,
+        "used_days": 0.0,
+        "remaining_days": 1.0,
+        "calc_note": "2026-09-29入职折算floor(94/365×5)=1天。"
+      },
+      "sick_leave_used_days": 2,
+      "parent_meeting_used_count": 1,
+      "home_visit_travel_used_days": 0
+    },
+    {
+      "emp_id": "EMP-0078",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 10,
+        "used_days": 0.0,
+        "remaining_days": 10.0,
+        "calc_note": "累计工龄15.47年，对应全年10天。"
+      },
+      "sick_leave_used_days": 0,
+      "parent_meeting_used_count": 2,
+      "home_visit_travel_used_days": 0
+    },
+    {
+      "emp_id": "EMP-0079",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 5,
+        "used_days": 4.5,
+        "remaining_days": 0.5,
+        "calc_note": "累计工龄6.59年，对应全年5天。"
+      },
+      "sick_leave_used_days": 4,
+      "parent_meeting_used_count": 2,
+      "home_visit_travel_used_days": 2
+    },
+    {
+      "emp_id": "EMP-0080",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": false,
+        "entitlement_days": 0,
+        "used_days": 0.0,
+        "remaining_days": 0.0,
+        "calc_note": "尚未连续工作满12个月。"
+      },
+      "sick_leave_used_days": 1,
+      "parent_meeting_used_count": 0,
+      "home_visit_travel_used_days": 0
+    },
+    {
+      "emp_id": "EMP-0081",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 5,
+        "used_days": 5.0,
+        "remaining_days": 0.0,
+        "calc_note": "累计工龄8.32年，对应全年5天。"
+      },
+      "sick_leave_used_days": 3,
+      "parent_meeting_used_count": 1,
+      "home_visit_travel_used_days": 0
+    },
+    {
+      "emp_id": "EMP-0082",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": false,
+        "entitlement_days": 0,
+        "used_days": 0.0,
+        "remaining_days": 0.0,
+        "calc_note": "尚未连续工作满12个月。"
+      },
+      "sick_leave_used_days": 6,
+      "parent_meeting_used_count": 1,
+      "home_visit_travel_used_days": 0
+    },
+    {
+      "emp_id": "EMP-0083",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 1,
+        "used_days": 0.5,
+        "remaining_days": 0.5,
+        "calc_note": "2026-09-15入职折算floor(108/365×5)=1天。"
+      },
+      "sick_leave_used_days": 6,
+      "parent_meeting_used_count": 0,
+      "home_visit_travel_used_days": 0
+    },
+    {
+      "emp_id": "EMP-0084",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": false,
+        "entitlement_days": 0,
+        "used_days": 0.0,
+        "remaining_days": 0.0,
+        "calc_note": "不计入本公司年假余额。由服务商安排。"
+      },
+      "sick_leave_used_days": null,
+      "parent_meeting_used_count": null,
+      "home_visit_travel_used_days": null
+    },
+    {
+      "emp_id": "EMP-0085",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 10,
+        "used_days": 7.0,
+        "remaining_days": 3.0,
+        "calc_note": "累计工龄12.36年，对应全年10天。"
+      },
+      "sick_leave_used_days": 1,
+      "parent_meeting_used_count": 1,
+      "home_visit_travel_used_days": 2
+    },
+    {
+      "emp_id": "EMP-0086",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 10,
+        "used_days": 2.5,
+        "remaining_days": 7.5,
+        "calc_note": "累计工龄17.66年，对应全年10天。"
+      },
+      "sick_leave_used_days": 1,
+      "parent_meeting_used_count": 2,
+      "home_visit_travel_used_days": 1
+    },
+    {
+      "emp_id": "EMP-0087",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 0,
+        "used_days": 0.0,
+        "remaining_days": 0.0,
+        "calc_note": "2026-11-05入职折算floor(57/365×5)=0天。"
+      },
+      "sick_leave_used_days": 8,
+      "parent_meeting_used_count": 0,
+      "home_visit_travel_used_days": 0
+    },
+    {
+      "emp_id": "EMP-0088",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 10,
+        "used_days": 4.0,
+        "remaining_days": 6.0,
+        "calc_note": "累计工龄14.55年，对应全年10天。"
+      },
+      "sick_leave_used_days": 1,
+      "parent_meeting_used_count": 2,
+      "home_visit_travel_used_days": 2
+    },
+    {
+      "emp_id": "EMP-0089",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 10,
+        "used_days": 4.5,
+        "remaining_days": 5.5,
+        "calc_note": "累计工龄13.1年，对应全年10天。"
+      },
+      "sick_leave_used_days": 8,
+      "parent_meeting_used_count": 0,
+      "home_visit_travel_used_days": 1
+    },
+    {
+      "emp_id": "EMP-0090",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 10,
+        "used_days": 4.5,
+        "remaining_days": 5.5,
+        "calc_note": "累计工龄12.41年，对应全年10天。"
+      },
+      "sick_leave_used_days": 1,
+      "parent_meeting_used_count": 0,
+      "home_visit_travel_used_days": 2
+    },
+    {
+      "emp_id": "EMP-0091",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 5,
+        "used_days": 3.0,
+        "remaining_days": 2.0,
+        "calc_note": "累计工龄9.57年，对应全年5天。"
+      },
+      "sick_leave_used_days": 0,
+      "parent_meeting_used_count": 1,
+      "home_visit_travel_used_days": 1
+    },
+    {
+      "emp_id": "EMP-0092",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": false,
+        "entitlement_days": 0,
+        "used_days": 0.0,
+        "remaining_days": 0.0,
+        "calc_note": "不计入本公司年假余额。由服务商安排。"
+      },
+      "sick_leave_used_days": null,
+      "parent_meeting_used_count": null,
+      "home_visit_travel_used_days": null
+    },
+    {
+      "emp_id": "EMP-0093",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 5,
+        "used_days": 4.5,
+        "remaining_days": 0.5,
+        "calc_note": "累计工龄7.22年，对应全年5天。"
+      },
+      "sick_leave_used_days": 8,
+      "parent_meeting_used_count": 1,
+      "home_visit_travel_used_days": 1
+    },
+    {
+      "emp_id": "EMP-0094",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 10,
+        "used_days": 5.5,
+        "remaining_days": 4.5,
+        "calc_note": "累计工龄13.88年，对应全年10天。"
+      },
+      "sick_leave_used_days": 0,
+      "parent_meeting_used_count": 0,
+      "home_visit_travel_used_days": 0
+    },
+    {
+      "emp_id": "EMP-0095",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 1,
+        "used_days": 1.0,
+        "remaining_days": 0.0,
+        "calc_note": "2026-10-17入职折算floor(76/365×5)=1天。"
+      },
+      "sick_leave_used_days": 1,
+      "parent_meeting_used_count": 0,
+      "home_visit_travel_used_days": 0
+    },
+    {
+      "emp_id": "EMP-0096",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 10,
+        "used_days": 5.5,
+        "remaining_days": 4.5,
+        "calc_note": "累计工龄13.84年，对应全年10天。"
+      },
+      "sick_leave_used_days": 1,
+      "parent_meeting_used_count": 1,
+      "home_visit_travel_used_days": 0
+    },
+    {
+      "emp_id": "EMP-0097",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 5,
+        "used_days": 5.0,
+        "remaining_days": 0.0,
+        "calc_note": "累计工龄9.43年，对应全年5天。"
+      },
+      "sick_leave_used_days": 2,
+      "parent_meeting_used_count": 1,
+      "home_visit_travel_used_days": 1
+    },
+    {
+      "emp_id": "EMP-0098",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 10,
+        "used_days": 0.0,
+        "remaining_days": 10.0,
+        "calc_note": "累计工龄14.12年，对应全年10天。"
+      },
+      "sick_leave_used_days": 1,
+      "parent_meeting_used_count": 0,
+      "home_visit_travel_used_days": 1
+    },
+    {
+      "emp_id": "EMP-0099",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 10,
+        "used_days": 9.5,
+        "remaining_days": 0.5,
+        "calc_note": "累计工龄11.64年，对应全年10天。"
+      },
+      "sick_leave_used_days": 4,
+      "parent_meeting_used_count": 2,
+      "home_visit_travel_used_days": 1
+    },
+    {
+      "emp_id": "EMP-0100",
+      "year": 2026,
+      "as_of_date": "2026-12-01",
+      "annual_leave": {
+        "eligible": true,
+        "entitlement_days": 5,
+        "used_days": 5.0,
+        "remaining_days": 0.0,
+        "calc_note": "累计工龄9.92年，对应全年5天。"
+      },
+      "sick_leave_used_days": 0,
+      "parent_meeting_used_count": 0,
+      "home_visit_travel_used_days": 0
+    }
+  ]
+}

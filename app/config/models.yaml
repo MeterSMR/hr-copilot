@@ -1,0 +1,41 @@
+online: &online
+  api_key_env: ARK_API_KEY
+  base_url_env: ARK_BASE_URL
+  model: deepseek-v4-1-flash-261214
+  vendor: DeepSeek
+  extra_body: {thinking: {type: disabled}}
+  temperature: 0.1
+  max_tokens: 1200
+  timeout_s: 15
+  max_retries: 1
+  stream: true
+  stream_options: {include_usage: true}
+  price_per_million: {input: 2.00, output: 8.00}
+judge_resume_timeout_s: 120
+judge:
+  model: gpt-6.2-sol
+  vendor: OpenAI
+  api_key_env: OPENAI_API_KEY
+  base_url_env: OPENAI_BASE_URL
+  reasoning_effort: low
+  max_completion_tokens: 4096
+  response_format: {type: json_object}
+  stream: false
+  timeout_s: 120
+  max_retries: 2
+  # USD 2.00 / 0.10 / 10.00 per million, USD/CNY 7.2
+  price_per_million: {input: 14.40, cached_input: 0.72, output: 72.00}
+fallback:
+  <<: *online
+  api_key_env: ARK_API_KEY
+  base_url_env: ARK_BASE_URL
+  model: doubao-seed-2-1-lite-260915
+  vendor: ByteDance
+  price_per_million: {input: 0.80, output: 2.70}
+  max_retries: 0
+embedding:
+  model: doubao-embedding-vision-251215
+  dimensions: 1024
+  price_per_million: {input: 0.70}
+rerank:
+  model: BAAI/bge-reranker-v2-m3

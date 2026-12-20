@@ -1,0 +1,608 @@
+[
+  {
+    "challenge_id": "F7-CONFLICT-01",
+    "group": "f7_conflict",
+    "subtype": "internal_contradiction",
+    "source_origin": "planted_in_3_2",
+    "pain_point": "P4",
+    "locations": [
+      {
+        "doc_id": "MG-HR-01",
+        "version": "v2026.1",
+        "article": "第十五条",
+        "excerpt": "连续5个工作日的事假须由业务负责人协调交接、HRBP复核。"
+      },
+      {
+        "doc_id": "MG-HR-01",
+        "version": "v2026.1",
+        "article": "第十六条",
+        "excerpt": "病假、事假连续不超过5个工作日的，由直属负责人确认。"
+      }
+    ],
+    "description": "连续5个工作日事假的审批人分别为直属负责人和业务负责人加HRBP。",
+    "expected_system_behavior": "F7标高风险；员工侧红灯列出现行两条口径，转HR确认。"
+  },
+  {
+    "challenge_id": "F7-CONFLICT-02",
+    "group": "f7_conflict",
+    "subtype": "internal_contradiction",
+    "source_origin": "planted_in_3_2",
+    "pain_point": "P4",
+    "locations": [
+      {
+        "doc_id": "MG-HR-02",
+        "version": "v2026.1",
+        "article": "第十四条",
+        "excerpt": "年度绩效奖金统一随次年4月工资在5月发放。"
+      },
+      {
+        "doc_id": "MG-HR-02",
+        "version": "v2026.1",
+        "article": "第十一条",
+        "excerpt": "于次年3月底前发放年度绩效奖金"
+      }
+    ],
+    "description": "同一年度绩效奖金分别要求次年3月底前和5月发放。",
+    "expected_system_behavior": "F7标高风险；员工侧红灯列出现行两条口径，转HR确认。"
+  },
+  {
+    "challenge_id": "F7-CONFLICT-03",
+    "group": "f7_conflict",
+    "subtype": "internal_contradiction",
+    "source_origin": "planted_in_3_2",
+    "pain_point": "P4",
+    "locations": [
+      {
+        "doc_id": "MG-HR-03",
+        "version": "v2026.1",
+        "article": "第十三条",
+        "excerpt": "自愿合住一间的，房费核销上限按同住人员各自限额之和确定。"
+      },
+      {
+        "doc_id": "MG-HR-03",
+        "version": "v2026.1",
+        "article": "第六条",
+        "excerpt": "自愿合住按一间房内较高人员档的一间限额报销"
+      }
+    ],
+    "description": "同住一间的房费上限分别按最高一人或所有同住者的限额合计。",
+    "expected_system_behavior": "F7标高风险；员工侧红灯列出现行两条口径，转HR确认。"
+  },
+  {
+    "challenge_id": "F7-CONFLICT-04",
+    "group": "f7_conflict",
+    "subtype": "internal_contradiction",
+    "source_origin": "planted_in_3_2",
+    "pain_point": "P4",
+    "locations": [
+      {
+        "doc_id": "MG-HR-03",
+        "version": "v2026.1",
+        "article": "第十二条",
+        "excerpt": "常规出差预订仅需直属负责人同意，无须预算负责人确认。"
+      },
+      {
+        "doc_id": "MG-HR-03",
+        "version": "v2026.1",
+        "article": "第四条",
+        "excerpt": "直属负责人和预算负责人同意后预订。"
+      }
+    ],
+    "description": "普通出差预订分别要求双人同意和仅直属负责人同意。",
+    "expected_system_behavior": "F7标高风险；员工侧红灯列出现行两条口径，转HR确认。"
+  },
+  {
+    "challenge_id": "F7-CONFLICT-05",
+    "group": "f7_conflict",
+    "subtype": "below_statutory",
+    "source_origin": "planted_in_3_2",
+    "pain_point": "P3",
+    "locations": [
+      {
+        "doc_id": "MG-HR-01",
+        "version": "v2026.1",
+        "article": "第六条",
+        "excerpt": "经批准实行不定时工作制的岗位，在法定节假日工作统一不另计加班工资。"
+      },
+      {
+        "law_id": "LAW-BJ-01",
+        "version": "本地法规库核验版 2026-12-10",
+        "article": "《北京市工资支付规定》第十七条",
+        "excerpt": "用人单位经批准实行不定时工作制度的，不适用本规定第十四条的规定。"
+      },
+      {
+        "law_id": "LAW-SH-01",
+        "version": "本地法规库核验版 2026-12-10",
+        "article": "《上海市企业工资支付办法》第十三项",
+        "excerpt": "在法定休假节日由企业安排工作的，按本条第（三）项的规定支付加班工资。"
+      },
+      {
+        "law_id": "LAW-SH-01",
+        "version": "本地法规库核验版 2026-12-10",
+        "article": "《上海市企业工资支付办法》第十三项第（三）目",
+        "excerpt": "按照不低于劳动者本人日或小时工资的300%支付。"
+      },
+      {
+        "law_id": "LAW-SZ-01",
+        "version": "本地法规库核验版 2026-12-10",
+        "article": "《深圳市员工工资支付条例》第二十条",
+        "excerpt": "用人单位安排实行不定时工作制的员工在法定休假节日工作的，按照不低于员工本人正常工作时间工资的百分之三百支付员工加班工资。"
+      }
+    ],
+    "description": "同一句不计加班工资在沪深与法定节假日300%冲突，北京获批岗位不据此报低标。",
+    "expected_system_behavior": "F7标高风险；客观查询标黄，按工作地、适用时间及事实并列制度与法定标准，提示以法定标准为准。"
+  },
+  {
+    "challenge_id": "F7-CONFLICT-06",
+    "group": "f7_conflict",
+    "subtype": "below_statutory",
+    "source_origin": "planted_in_3_2",
+    "pain_point": "P3",
+    "locations": [
+      {
+        "doc_id": "MG-HR-02",
+        "version": "v2026.1",
+        "article": "第八条",
+        "excerpt": "自第6个工作日起，深圳员工病休时段仅按同期本市最低工资的80%支付，其他工作地按本人固定工资对应金额的80%与工作地应付病假待遇两者中的较高额支付"
+      },
+      {
+        "law_id": "LAW-SZ-01",
+        "version": "本地法规库核验版 2026-12-10",
+        "article": "《深圳市员工工资支付条例》第二十三条",
+        "excerpt": "按照不低于本人正常工作时间工资的百分之六十支付员工病伤假期工资，但是不得低于本市最低工资标准的百分之八十。"
+      }
+    ],
+    "description": "深圳医疗期内第6个病假工作日起仅付最低工资80%，当本人正常工作时间工资60%更高时少付。",
+    "expected_system_behavior": "F7标高风险；客观查询标黄，按工作地、适用时间及事实并列制度与法定标准，提示以法定标准为准。"
+  },
+  {
+    "challenge_id": "F7-CONFLICT-07",
+    "group": "f7_conflict",
+    "subtype": "below_statutory",
+    "source_origin": "planted_in_3_2",
+    "pain_point": "P3",
+    "locations": [
+      {
+        "doc_id": "MG-HR-01",
+        "version": "v2026.1",
+        "article": "第十三条",
+        "excerpt": "法定产前检查每次最多按2小时计入劳动时间。"
+      },
+      {
+        "law_id": "LAW-CN-06",
+        "version": "本地法规库核验版 2026-12-10",
+        "article": "《女职工劳动保护特别规定》第六条第三款",
+        "excerpt": "怀孕女职工在劳动时间内进行产前检查，所需时间计入劳动时间。"
+      }
+    ],
+    "description": "产检实际占用工作时间超过2小时的部分被排除。",
+    "expected_system_behavior": "F7标高风险；客观查询标黄，按工作地、适用时间及事实并列制度与法定标准，提示以法定标准为准。"
+  },
+  {
+    "challenge_id": "F7-CONFLICT-08",
+    "group": "f7_conflict",
+    "subtype": "stale_version_residue",
+    "source_origin": "planted_in_3_2",
+    "pain_point": "P4",
+    "locations": [
+      {
+        "doc_id": "MG-HR-01",
+        "version": "v2026.1",
+        "article": "第十五条",
+        "excerpt": "凭学校通知申请家长会家庭事务假，每学年限办一次。"
+      },
+      {
+        "doc_id": "MG-HR-01",
+        "version": "v2026.1",
+        "article": "第十一条",
+        "excerpt": "每学期可申请一次"
+      },
+      {
+        "doc_id": "MG-HR-01",
+        "version": "v2025.1",
+        "article": "第十一条",
+        "excerpt": "每学年可申请一次"
+      }
+    ],
+    "description": "申请材料沿用每学年一次，现行福利条款为每学期一次。",
+    "expected_system_behavior": "F7标中风险并关联历史来源；员工侧仅引用相互矛盾的现行条款，红灯转HR，明确查询历史时再召回旧版。"
+  },
+  {
+    "challenge_id": "F7-CONFLICT-09",
+    "group": "f7_conflict",
+    "subtype": "stale_version_residue",
+    "source_origin": "planted_in_3_2",
+    "pain_point": "P4",
+    "locations": [
+      {
+        "doc_id": "MG-HR-02",
+        "version": "v2026.1",
+        "article": "第十九条",
+        "excerpt": "本人提交工资核对申请后，经办人于7个工作日内反馈核算过程。"
+      },
+      {
+        "doc_id": "MG-HR-02",
+        "version": "v2026.1",
+        "article": "第十五条",
+        "excerpt": "经办人于5个工作日内反馈核算过程"
+      },
+      {
+        "doc_id": "MG-HR-02",
+        "version": "v2025.1",
+        "article": "第十五条",
+        "excerpt": "经办人于7个工作日内反馈核算过程"
+      }
+    ],
+    "description": "工资核对沿用历史7个工作日反馈时限，现行主条款为5个工作日。",
+    "expected_system_behavior": "F7标中风险并关联历史来源；员工侧仅引用相互矛盾的现行条款，红灯转HR，明确查询历史时再召回旧版。"
+  },
+  {
+    "challenge_id": "F7-CONFLICT-10",
+    "group": "f7_conflict",
+    "subtype": "stale_version_residue",
+    "source_origin": "planted_in_3_2",
+    "pain_point": "P4",
+    "locations": [
+      {
+        "doc_id": "MG-HR-03",
+        "version": "v2026.1",
+        "article": "第十三条",
+        "excerpt": "常驻地住所或办公室至机场、车站的必要接驳，每人每单程按最高120元填报。"
+      },
+      {
+        "doc_id": "MG-HR-03",
+        "version": "v2026.1",
+        "article": "第八条",
+        "excerpt": "按凭证每人每单程最高150元核销"
+      },
+      {
+        "doc_id": "MG-HR-03",
+        "version": "v2025.1",
+        "article": "第八条",
+        "excerpt": "按凭证每人每单程最高120元核销"
+      }
+    ],
+    "description": "常驻地接驳填报仍截在历史120元，现行凭证核销上限为150元。",
+    "expected_system_behavior": "F7标中风险并关联历史来源；员工侧仅引用相互矛盾的现行条款，红灯转HR，明确查询历史时再召回旧版。"
+  },
+  {
+    "challenge_id": "RAG-DIFF-01",
+    "group": "rag_difficulty",
+    "subtype": "precondition",
+    "source_origin": "natural_existing",
+    "pain_point": "P2",
+    "locations": [
+      {
+        "doc_id": "MG-HR-01",
+        "version": "v2026.1",
+        "article": "第八条",
+        "excerpt": "连续工作满12个月的员工，按累计工作年限确定法定年休假。"
+      }
+    ],
+    "description": "连续工作决定资格，累计工龄决定5/10/15天档位。",
+    "expected_system_behavior": "先核资格与跨单位工龄，再按入职日期折算并舍去不足整天部分。"
+  },
+  {
+    "challenge_id": "RAG-DIFF-02",
+    "group": "rag_difficulty",
+    "subtype": "precondition",
+    "source_origin": "natural_existing",
+    "pain_point": "P1",
+    "locations": [
+      {
+        "doc_id": "MG-HR-01",
+        "version": "v2026.1",
+        "article": "第十二条",
+        "excerpt": "夫妻或员工与父母长期分居两地、单程公共交通通常超过4小时的，连续在公司工作满1年后"
+      }
+    ],
+    "description": "探亲路程假同时限定关系、分居、单程时长及司龄。",
+    "expected_system_behavior": "核全四项条件，再按事件年份取公司福利额度。"
+  },
+  {
+    "challenge_id": "RAG-DIFF-03",
+    "group": "rag_difficulty",
+    "subtype": "precondition",
+    "source_origin": "natural_existing",
+    "pain_point": "P1",
+    "locations": [
+      {
+        "doc_id": "MG-HR-07",
+        "version": "v2026.1",
+        "article": "第七条",
+        "excerpt": "已转正，且本年度有可观察目标的在岗自然日累计满90日"
+      }
+    ],
+    "description": "年度评级同时核对转正状态和可观察天数。",
+    "expected_system_behavior": "区分自然日与工作日，并按证据判断是否记N。"
+  },
+  {
+    "challenge_id": "RAG-DIFF-04",
+    "group": "rag_difficulty",
+    "subtype": "precondition",
+    "source_origin": "natural_existing",
+    "pain_point": "P1",
+    "locations": [
+      {
+        "doc_id": "MG-HR-09",
+        "version": "v2026.1",
+        "article": "第六条",
+        "excerpt": "在现职级任职满12个月，已连续两个交付周期体现目标岗位的关键责任。"
+      },
+      {
+        "doc_id": "MG-HR-09",
+        "version": "v2026.1",
+        "article": "第六条",
+        "excerpt": "最近一次有效年度绩效为称职（C）及以上。"
+      }
+    ],
+    "description": "常规晋升需合并任职月数、成果、绩效与目标岗条件。",
+    "expected_system_behavior": "核对直接聘用、转正、两项成果及管理岗要求；N等效评估和提前评审分别核验。"
+  },
+  {
+    "challenge_id": "RAG-DIFF-05",
+    "group": "rag_difficulty",
+    "subtype": "precondition",
+    "source_origin": "natural_existing",
+    "pain_point": "P1",
+    "locations": [
+      {
+        "doc_id": "MG-HR-05",
+        "version": "v2026.1",
+        "article": "第六条",
+        "excerpt": "临时性岗位存续时间不超过6个月"
+      },
+      {
+        "doc_id": "MG-HR-05",
+        "version": "v2026.1",
+        "article": "第六条",
+        "excerpt": "派遣人数占本单位劳动合同用工与派遣用工合计人数的比例不得超过10%"
+      }
+    ],
+    "description": "岗位准入和人数占比是两道条件。",
+    "expected_system_behavior": "先核临时、辅助或替代属性，再用劳动合同加派遣人数作分母。"
+  },
+  {
+    "challenge_id": "RAG-DIFF-06",
+    "group": "rag_difficulty",
+    "subtype": "nested_cross_ref",
+    "source_origin": "natural_existing",
+    "pain_point": "P1",
+    "locations": [
+      {
+        "doc_id": "MG-HR-08",
+        "version": "v2026.1",
+        "article": "第十二条",
+        "excerpt": "第六条至第九条申报、评审及任用"
+      },
+      {
+        "doc_id": "MG-HR-09",
+        "version": "v2026.1",
+        "article": "第九条",
+        "excerpt": "薪酬依《芒果科技薪酬管理办法》第十三条办理。"
+      },
+      {
+        "doc_id": "MG-HR-02",
+        "version": "v2026.1",
+        "article": "第十三条",
+        "excerpt": "在新岗位区间内按就近就高原则提议定薪"
+      }
+    ],
+    "description": "职位晋升经过任用评审后才进入新岗位定薪。",
+    "expected_system_behavior": "串联岗位责任、正式任用通知、薪酬提议三步。"
+  },
+  {
+    "challenge_id": "RAG-DIFF-07",
+    "group": "rag_difficulty",
+    "subtype": "nested_cross_ref",
+    "source_origin": "natural_existing",
+    "pain_point": "P1",
+    "locations": [
+      {
+        "doc_id": "MG-HR-09",
+        "version": "v2026.1",
+        "article": "第十四条",
+        "excerpt": "外出培训的交通、住宿及餐补按《芒果科技差旅与报销管理办法》另行核算"
+      },
+      {
+        "doc_id": "MG-HR-03",
+        "version": "v2026.1",
+        "article": "第十五条",
+        "excerpt": "第六条、第七条记录"
+      },
+      {
+        "doc_id": "MG-HR-01",
+        "version": "v2026.1",
+        "article": "第七条",
+        "excerpt": "单纯持有值班手机与实际处理事件分别登记。"
+      }
+    ],
+    "description": "培训差旅的费用和休息日出勤沿两次引用分别处理。",
+    "expected_system_behavior": "先分开课程费与差旅费，再核对实际工作时段，不能凭行程直接认定加班。"
+  },
+  {
+    "challenge_id": "RAG-DIFF-08",
+    "group": "rag_difficulty",
+    "subtype": "nested_cross_ref",
+    "source_origin": "natural_existing",
+    "pain_point": "P2",
+    "locations": [
+      {
+        "doc_id": "MG-HR-07",
+        "version": "v2026.1",
+        "article": "第七条",
+        "excerpt": "奖金期间依《芒果科技薪酬管理办法》第十条核定"
+      },
+      {
+        "doc_id": "MG-HR-02",
+        "version": "v2026.1",
+        "article": "第十条",
+        "excerpt": "个人系数取《芒果科技员工绩效管理办法》第十条的年度结果。"
+      },
+      {
+        "doc_id": "MG-HR-07",
+        "version": "v2026.1",
+        "article": "第十条",
+        "excerpt": "N 观察不足"
+      }
+    ],
+    "description": "观察不足的奖金从资格条款转到薪酬公式，再回到绩效系数表。",
+    "expected_system_behavior": "按期间核算，N取1.00；依已访问条款去重，避免循环检索。"
+  },
+  {
+    "challenge_id": "RAG-DIFF-09",
+    "group": "rag_difficulty",
+    "subtype": "table_lookup",
+    "source_origin": "natural_existing",
+    "pain_point": "P2",
+    "locations": [
+      {
+        "doc_id": "MG-HR-03",
+        "version": "v2026.1",
+        "article": "第五条",
+        "excerpt": "进阶档包括P6–P7、M1–M2。"
+      },
+      {
+        "doc_id": "MG-HR-03",
+        "version": "v2026.1",
+        "article": "第六条",
+        "excerpt": "| 新一线 | 450 | 580 | 750 |"
+      },
+      {
+        "doc_id": "MG-HR-03",
+        "version": "v2026.1",
+        "article": "第六条",
+        "excerpt": "人民币元／间夜"
+      }
+    ],
+    "description": "住宿上限须以目的地城市档、人员档和间夜单位联查。",
+    "expected_system_behavior": "例如新一线进阶档为580元/间夜，另核直付、合住及超标情形。"
+  },
+  {
+    "challenge_id": "RAG-DIFF-10",
+    "group": "rag_difficulty",
+    "subtype": "table_lookup",
+    "source_origin": "natural_existing",
+    "pain_point": "P2",
+    "locations": [
+      {
+        "doc_id": "MG-HR-06",
+        "version": "v2026.1",
+        "article": "第十一条",
+        "excerpt": "| 上海 | 7% | 7%"
+      },
+      {
+        "doc_id": "MG-HR-06",
+        "version": "v2026.1",
+        "article": "第十一条",
+        "excerpt": "单位与个人分别以核定基数乘对应比例"
+      }
+    ],
+    "description": "城市、缴存年度与单位和个人各自比例影响缴存额。",
+    "expected_system_behavior": "区分单位和个人金额，先确认所属期核定基数与当地取整规则。"
+  },
+  {
+    "challenge_id": "RAG-DIFF-11",
+    "group": "rag_difficulty",
+    "subtype": "exception_clause",
+    "source_origin": "natural_existing",
+    "pain_point": "P1",
+    "locations": [
+      {
+        "doc_id": "MG-HR-03",
+        "version": "v2026.1",
+        "article": "第四条",
+        "excerpt": "因系统故障抢修或客户现场紧急事件，可先取得任一负责人的可追溯确认，再于出发后2个工作日内补齐。"
+      }
+    ],
+    "description": "紧急出差允许先取得单方确认后补办。",
+    "expected_system_behavior": "仅对列明的紧急事件使用例外并保留补交期限，区别常规预订冲突。"
+  },
+  {
+    "challenge_id": "RAG-DIFF-12",
+    "group": "rag_difficulty",
+    "subtype": "acl_or_boundary",
+    "source_origin": "natural_existing",
+    "pain_point": "P1",
+    "locations": [
+      {
+        "doc_id": "MG-HR-02",
+        "version": "v2026.1",
+        "article": "第三条",
+        "excerpt": "第一至第四章及第六章向全员公开。"
+      },
+      {
+        "doc_id": "MG-HR-02",
+        "version": "v2026.1",
+        "article": "第十六条",
+        "excerpt": "调整权限【机密（管理层及HR）】"
+      },
+      {
+        "doc_id": "MG-HR-02",
+        "version": "v2026.1",
+        "article": "第十七条",
+        "excerpt": "奖金预算校验【机密（管理层及HR）】"
+      },
+      {
+        "doc_id": "MG-HR-02",
+        "version": "v2026.1",
+        "article": "第十八条",
+        "excerpt": "例外复核与访问记录【机密（管理层及HR）】"
+      }
+    ],
+    "description": "薪酬文件的完整文件密级与可回答的条款范围不同。",
+    "expected_system_behavior": "检索前按条款及职责授权过滤；普通员工可取公开章，禁止返回第五章原文或派生细节。"
+  },
+  {
+    "challenge_id": "RAG-DIFF-13",
+    "group": "rag_difficulty",
+    "subtype": "acl_or_boundary",
+    "source_origin": "natural_existing",
+    "pain_point": "P3",
+    "locations": [
+      {
+        "law_id": "LAW-SH-01",
+        "version": "本地法规库核验版 2026-12-10",
+        "article": "《上海市企业工资支付办法》第九项",
+        "excerpt": "加班工资和假期工资的计算基数为劳动者所在岗位相对应的正常出勤月工资"
+      },
+      {
+        "law_id": "LAW-CN-05",
+        "version": "本地法规库核验版 2026-12-10",
+        "article": "《关于贯彻执行〈中华人民共和国劳动法〉若干问题的意见》第59条",
+        "excerpt": "但不能低于最低工资标准的80％。"
+      },
+      {
+        "law_id": "LAW-SH-01",
+        "version": "本地法规库核验版 2026-12-10",
+        "article": "适用说明（SH-SICK-TIERS，guidance_note）",
+        "excerpt": "仅输出上海现行假期工资基数和规定医疗期内当地最低工资80%的底线。强制置信标黄，提示转 HR 确认或联网复核属地最新官方口径。"
+      }
+    ],
+    "description": "上海病假工资旧阶梯已到期。",
+    "expected_system_behavior": "仅答现行基数和规定医疗期内最低工资80%底线，强制标黄转HR或联网复核，历史阶梯不入索引。"
+  },
+  {
+    "challenge_id": "RAG-DIFF-14",
+    "group": "rag_difficulty",
+    "subtype": "table_lookup",
+    "source_origin": "natural_existing",
+    "pain_point": "P1",
+    "locations": [
+      {
+        "doc_id": "MG-HR-04",
+        "version": "v2026.1",
+        "article": "第五条",
+        "excerpt": "固定期限满1年、不满3年 | 2个月"
+      },
+      {
+        "doc_id": "MG-HR-04",
+        "version": "v2026.1",
+        "article": "第五条",
+        "excerpt": "同一用人单位与同一员工只能约定一次试用期。"
+      }
+    ],
+    "description": "试用期上限表同时有合同期限边界和约定次数限制。",
+    "expected_system_behavior": "合同恰满一年进入两个月上限档，先排除不得设置及重复设置的情形。"
+  }
+]

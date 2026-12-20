@@ -1,0 +1,2277 @@
+{
+  "verified_date": "2026-12-10",
+  "scope": "企业劳动关系中的现行客观规则。城市规则结合全国基础条款读取。百分比按小数、倍率按倍数存储，天数、月数、年限依各字段单位。",
+  "reading_notes": [
+    "rules 中的 jurisdiction 为适用范围，citations 中的 jurisdiction 为收录法源文件辖区。全国条款用于一座城市时仍链接全国法源。",
+    "涉及金额时按所属期读取 regional_benchmarks.json。早于当地现行档起始日的历史金额另查官方通知。",
+    "historical_context 仅存上海旧文件的时效与出处；不得作为现行条款检索或计算。review_items 记录两项人工确认的日期、执行口径和产品行为。",
+    "各篇 Markdown 的“## 适用说明”切分为 chunk_type: \"guidance_note\"，法条引用块切分为 chunk_type: \"statute_article\"。适用说明禁止作为法条原文引用。",
+    "historical_context 严禁进入向量检索索引，仅供人工与代码追溯。"
+  ],
+  "rules": [
+    {
+      "rule_id": "annual_eligibility",
+      "group": "年休假",
+      "title": "资格与全年档位",
+      "law_id": "LAW-CN-03",
+      "law_title": "职工带薪年休假条例",
+      "article": "第三条",
+      "jurisdiction": "全国",
+      "summary": "连续工作满12个月取得资格。累计工作满1年不满10年为5天，满10年不满20年为10天，满20年为15天。累计年限包括在不同单位及依法视同工作的时间；休息日、法定休假日均不计入年休假。",
+      "parameters": {
+        "continuous_service_months_min": 12,
+        "unit": "工作日/年",
+        "tenure_years_tiers": [
+          {
+            "min_inclusive": 1,
+            "max_exclusive": 10,
+            "days": 5
+          },
+          {
+            "min_inclusive": 10,
+            "max_exclusive": 20,
+            "days": 10
+          },
+          {
+            "min_inclusive": 20,
+            "max_exclusive": null,
+            "days": 15
+          }
+        ],
+        "exclude_public_holidays": true,
+        "exclude_rest_days": true
+      },
+      "citations": [
+        {
+          "law_id": "LAW-CN-03",
+          "law_title": "职工带薪年休假条例",
+          "article": "第三条",
+          "jurisdiction": "全国",
+          "source_url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=208"
+        },
+        {
+          "law_id": "LAW-CN-03",
+          "law_title": "职工带薪年休假条例",
+          "article": "第二条",
+          "jurisdiction": "全国",
+          "source_url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=208"
+        },
+        {
+          "law_id": "LAW-CN-03",
+          "law_title": "企业职工带薪年休假实施办法",
+          "article": "第三条",
+          "jurisdiction": "全国",
+          "source_url": "https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229590352867273.pdf#page=1"
+        },
+        {
+          "law_id": "LAW-CN-03",
+          "law_title": "企业职工带薪年休假实施办法",
+          "article": "第四条",
+          "jurisdiction": "全国",
+          "source_url": "https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229590352867273.pdf#page=1"
+        }
+      ]
+    },
+    {
+      "rule_id": "annual_exclusions",
+      "group": "年休假",
+      "title": "当年不享受的情形",
+      "law_id": "LAW-CN-03",
+      "law_title": "职工带薪年休假条例",
+      "article": "第四条",
+      "jurisdiction": "全国",
+      "summary": "寒暑假天数多于应休年假；请事假累计至少20天且单位按规定不扣工资；累计工龄落在5天、10天、15天档时，年度累计病假分别达到2、3、4个月。任一条件成立即适用。已休当年年假后出现第（二）至（五）项情形的，影响下一年度。",
+      "parameters": {
+        "match": "any",
+        "school_holiday_operator": ">",
+        "school_holiday_compare_to": "全年应休年假天数",
+        "personal_leave": {
+          "min_days": 20,
+          "paid": true
+        },
+        "sick_leave_months_min_by_annual_days": {
+          "5": 2,
+          "10": 3,
+          "15": 4
+        },
+        "after_annual_leave_taken": {
+          "next_year_exclusion_for_items": [
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      },
+      "citations": [
+        {
+          "law_id": "LAW-CN-03",
+          "law_title": "职工带薪年休假条例",
+          "article": "第四条",
+          "jurisdiction": "全国",
+          "source_url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=208"
+        },
+        {
+          "law_id": "LAW-CN-03",
+          "law_title": "企业职工带薪年休假实施办法",
+          "article": "第八条",
+          "jurisdiction": "全国",
+          "source_url": "https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229590352867273.pdf#page=1"
+        }
+      ]
+    },
+    {
+      "rule_id": "annual_join",
+      "group": "年休假",
+      "title": "符合资格的新进职工",
+      "law_id": "LAW-CN-03",
+      "law_title": "企业职工带薪年休假实施办法",
+      "article": "第五条",
+      "jurisdiction": "全国",
+      "summary": "仅对新进且已具资格者计算。入职年度应休天数＝向下取整（当年度在本单位剩余日历天数÷365×全年应休天数）。",
+      "parameters": {
+        "inputs": [
+          "remaining_calendar_days",
+          "annual_days"
+        ],
+        "denominator_calendar_days": 365,
+        "rounding": "floor_whole_days",
+        "formula": "floor(remaining_calendar_days * annual_days / 365)",
+        "unit": "工作日"
+      },
+      "citations": [
+        {
+          "law_id": "LAW-CN-03",
+          "law_title": "企业职工带薪年休假实施办法",
+          "article": "第五条",
+          "jurisdiction": "全国",
+          "source_url": "https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229590352867273.pdf#page=1"
+        },
+        {
+          "law_id": "LAW-CN-03",
+          "law_title": "企业职工带薪年休假实施办法",
+          "article": "第三条",
+          "jurisdiction": "全国",
+          "source_url": "https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229590352867273.pdf#page=1"
+        },
+        {
+          "law_id": "LAW-CN-03",
+          "law_title": "职工带薪年休假条例",
+          "article": "第三条",
+          "jurisdiction": "全国",
+          "source_url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=208"
+        }
+      ]
+    },
+    {
+      "rule_id": "annual_exit",
+      "group": "年休假",
+      "title": "离职年度未休天数",
+      "law_id": "LAW-CN-03",
+      "law_title": "企业职工带薪年休假实施办法",
+      "article": "第十二条",
+      "jurisdiction": "全国",
+      "summary": "当年度在本单位已过日历天数÷365×全年应休天数，再减当年已安排的天数，只支付整天。结果小于零按零处理，已多休的天数不扣回。",
+      "parameters": {
+        "inputs": [
+          "elapsed_calendar_days",
+          "annual_days",
+          "arranged_days"
+        ],
+        "denominator_calendar_days": 365,
+        "rounding": "floor_whole_days",
+        "minimum_days": 0,
+        "formula": "max(0, floor(elapsed_calendar_days * annual_days / 365 - arranged_days))",
+        "recover_excess_days": false
+      },
+      "citations": [
+        {
+          "law_id": "LAW-CN-03",
+          "law_title": "企业职工带薪年休假实施办法",
+          "article": "第十二条",
+          "jurisdiction": "全国",
+          "source_url": "https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229590352867273.pdf#page=1"
+        },
+        {
+          "law_id": "LAW-CN-03",
+          "law_title": "职工带薪年休假条例",
+          "article": "第三条",
+          "jurisdiction": "全国",
+          "source_url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=208"
+        }
+      ]
+    },
+    {
+      "rule_id": "annual_pay",
+      "group": "年休假",
+      "title": "未休年休假工资",
+      "law_id": "LAW-CN-03",
+      "law_title": "企业职工带薪年休假实施办法",
+      "article": "第十条",
+      "jurisdiction": "全国",
+      "summary": "因工作确需、经本人同意未安排或未足额安排，应在本年度内按未休整天支付日工资的300%，包含正常工资。正常工资已足额支付时另付200%。单位已安排、职工因个人原因书面提出不休的，可只付正常工资。",
+      "parameters": {
+        "total_multiplier": 3,
+        "ordinary_pay_included": true,
+        "increment_if_ordinary_paid": 2,
+        "employee_written_personal_decline_multiplier": 1,
+        "settlement_period": "本年度内"
+      },
+      "citations": [
+        {
+          "law_id": "LAW-CN-03",
+          "law_title": "企业职工带薪年休假实施办法",
+          "article": "第十条",
+          "jurisdiction": "全国",
+          "source_url": "https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229590352867273.pdf#page=1"
+        },
+        {
+          "law_id": "LAW-CN-03",
+          "law_title": "职工带薪年休假条例",
+          "article": "第五条",
+          "jurisdiction": "全国",
+          "source_url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=208"
+        },
+        {
+          "law_id": "LAW-CN-03",
+          "law_title": "企业职工带薪年休假实施办法",
+          "article": "第十一条",
+          "jurisdiction": "全国",
+          "source_url": "https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229590352867273.pdf#page=1"
+        }
+      ]
+    },
+    {
+      "rule_id": "annual_daily_pay",
+      "group": "年休假",
+      "title": "未休年假日工资基数",
+      "law_id": "LAW-CN-03",
+      "law_title": "企业职工带薪年休假实施办法",
+      "article": "第十一条",
+      "jurisdiction": "全国",
+      "summary": "取支付前12个月剔除加班工资后的月平均工资，工作不足12个月取实际月份，除以21.75。计件、提成等绩效工资也按本条折算。",
+      "parameters": {
+        "lookback_months": 12,
+        "use_actual_months_if_shorter": true,
+        "exclude_overtime": true,
+        "monthly_paid_days": 21.75,
+        "formula": "average_monthly_wage_excluding_overtime / 21.75"
+      },
+      "citations": [
+        {
+          "law_id": "LAW-CN-03",
+          "law_title": "企业职工带薪年休假实施办法",
+          "article": "第十一条",
+          "jurisdiction": "全国",
+          "source_url": "https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229590352867273.pdf#page=1"
+        }
+      ]
+    },
+    {
+      "rule_id": "holiday_days",
+      "group": "法定节假日",
+      "title": "全体公民放假",
+      "law_id": "LAW-CN-04",
+      "law_title": "全国年节及纪念日放假办法",
+      "article": "第二条",
+      "jurisdiction": "全国",
+      "summary": "2025-01-01起，元旦1天、春节4天、清明1天、劳动节2天、端午1天、中秋1天、国庆3天，合计13天。全体公民假日逢周六、周日应在工作日补假；计算节日加班按法定日期区分调休日和休息日。",
+      "parameters": {
+        "effective_date": "2025-01-01",
+        "total_days": 13,
+        "holidays": [
+          {
+            "name": "元旦",
+            "days": 1,
+            "dates": [
+              "1月1日"
+            ]
+          },
+          {
+            "name": "春节",
+            "days": 4,
+            "dates": [
+              "农历除夕",
+              "正月初一",
+              "正月初二",
+              "正月初三"
+            ]
+          },
+          {
+            "name": "清明节",
+            "days": 1,
+            "dates": [
+              "农历清明当日"
+            ]
+          },
+          {
+            "name": "劳动节",
+            "days": 2,
+            "dates": [
+              "5月1日",
+              "5月2日"
+            ]
+          },
+          {
+            "name": "端午节",
+            "days": 1,
+            "dates": [
+              "农历端午当日"
+            ]
+          },
+          {
+            "name": "中秋节",
+            "days": 1,
+            "dates": [
+              "农历中秋当日"
+            ]
+          },
+          {
+            "name": "国庆节",
+            "days": 3,
+            "dates": [
+              "10月1日",
+              "10月2日",
+              "10月3日"
+            ]
+          }
+        ]
+      },
+      "citations": [
+        {
+          "law_id": "LAW-CN-04",
+          "law_title": "全国年节及纪念日放假办法",
+          "article": "第二条",
+          "jurisdiction": "全国",
+          "source_url": "https://app.www.gov.cn/govdata/gov/202411/12/521605/article.html"
+        },
+        {
+          "law_id": "LAW-CN-04",
+          "law_title": "全国年节及纪念日放假办法",
+          "article": "第六条",
+          "jurisdiction": "全国",
+          "source_url": "https://app.www.gov.cn/govdata/gov/202411/12/521605/article.html"
+        },
+        {
+          "law_id": "LAW-CN-04",
+          "law_title": "全国年节及纪念日放假办法",
+          "article": "第七条",
+          "jurisdiction": "全国",
+          "source_url": "https://app.www.gov.cn/govdata/gov/202411/12/521605/article.html"
+        }
+      ]
+    },
+    {
+      "rule_id": "standard_hours",
+      "group": "工时与工资",
+      "title": "通常标准工时",
+      "law_id": "LAW-CN-01",
+      "law_title": "国务院关于职工工作时间的规定",
+      "article": "第三条",
+      "jurisdiction": "全国",
+      "summary": "每日8小时、每周40小时，劳动者每周至少休息1日。采用其他工作和休息办法须满足法定条件和审批要求。",
+      "parameters": {
+        "hours_per_day": 8,
+        "hours_per_week": 40,
+        "minimum_rest_days_per_week": 1
+      },
+      "citations": [
+        {
+          "law_id": "LAW-CN-01",
+          "law_title": "国务院关于职工工作时间的规定",
+          "article": "第三条",
+          "jurisdiction": "全国",
+          "source_url": "https://xzfg.moj.gov.cn/mobile/law/detail?LawID=629"
+        },
+        {
+          "law_id": "LAW-CN-01",
+          "law_title": "中华人民共和国劳动法",
+          "article": "第三十六条",
+          "jurisdiction": "全国",
+          "source_url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d9aa750028b14b99a776cb93726a360d.html"
+        },
+        {
+          "law_id": "LAW-CN-01",
+          "law_title": "中华人民共和国劳动法",
+          "article": "第三十八条",
+          "jurisdiction": "全国",
+          "source_url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d9aa750028b14b99a776cb93726a360d.html"
+        },
+        {
+          "law_id": "LAW-CN-01",
+          "law_title": "中华人民共和国劳动法",
+          "article": "第三十九条",
+          "jurisdiction": "全国",
+          "source_url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d9aa750028b14b99a776cb93726a360d.html"
+        }
+      ]
+    },
+    {
+      "rule_id": "overtime_limit",
+      "group": "工时与工资",
+      "title": "延长工时的一般上限",
+      "law_id": "LAW-CN-01",
+      "law_title": "中华人民共和国劳动法",
+      "article": "第四十一条",
+      "jurisdiction": "全国",
+      "summary": "因生产经营需要须先与工会和劳动者协商。一般每天不超过1小时；特殊原因且保障劳动者健康的，每天不超过3小时、每月不超过36小时。紧急情形依第四十二条判断。",
+      "parameters": {
+        "ordinary_extra_hours_daily_max": 1,
+        "special_extra_hours_daily_max": 3,
+        "extra_hours_monthly_max": 36,
+        "exceptions_article": "第四十二条"
+      },
+      "citations": [
+        {
+          "law_id": "LAW-CN-01",
+          "law_title": "中华人民共和国劳动法",
+          "article": "第四十一条",
+          "jurisdiction": "全国",
+          "source_url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d9aa750028b14b99a776cb93726a360d.html"
+        },
+        {
+          "law_id": "LAW-CN-01",
+          "law_title": "中华人民共和国劳动法",
+          "article": "第四十二条",
+          "jurisdiction": "全国",
+          "source_url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d9aa750028b14b99a776cb93726a360d.html"
+        }
+      ]
+    },
+    {
+      "rule_id": "overtime_rates",
+      "group": "工时与工资",
+      "title": "标准工时加班费",
+      "law_id": "LAW-CN-07",
+      "law_title": "工资支付暂行规定",
+      "article": "第十三条",
+      "jurisdiction": "全国",
+      "summary": "单位安排工作日延时，至少按本人小时工资150%支付；休息日工作且不能安排补休，至少按日或小时工资200%支付；法定休假节日工作，至少按日或小时工资300%支付。计件工资以完成定额后的法定工时计件单价为基数。",
+      "parameters": {
+        "workday_extra_multiplier": 1.5,
+        "rest_day_without_compensatory_rest_multiplier": 2,
+        "public_holiday_multiplier": 3,
+        "rest_day_compensatory_rest_allowed": true,
+        "public_holiday_compensatory_rest_replaces_pay": false
+      },
+      "citations": [
+        {
+          "law_id": "LAW-CN-07",
+          "law_title": "工资支付暂行规定",
+          "article": "第十三条",
+          "jurisdiction": "全国",
+          "source_url": "https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020220105606656151693.pdf#page=1"
+        },
+        {
+          "law_id": "LAW-CN-01",
+          "law_title": "中华人民共和国劳动法",
+          "article": "第四十四条",
+          "jurisdiction": "全国",
+          "source_url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d9aa750028b14b99a776cb93726a360d.html"
+        }
+      ]
+    },
+    {
+      "rule_id": "hourly_pay",
+      "group": "工时与工资",
+      "title": "日工资、小时工资",
+      "law_id": "LAW-CN-07",
+      "law_title": "人力资源社会保障部关于职工全年月平均工作时间和工资折算问题的通知",
+      "article": "二、",
+      "jurisdiction": "全国",
+      "summary": "月计薪天数21.75天；日工资＝月工资收入÷21.75，小时工资＝月工资收入÷（21.75×8）。适用地方加班基数时，月工资按对应地方规则取值。",
+      "parameters": {
+        "monthly_paid_days": 21.75,
+        "hours_per_day": 8,
+        "daily_formula": "monthly_base / 21.75",
+        "hourly_formula": "monthly_base / (21.75 * 8)"
+      },
+      "citations": [
+        {
+          "law_id": "LAW-CN-07",
+          "law_title": "人力资源社会保障部关于职工全年月平均工作时间和工资折算问题的通知",
+          "article": "二、",
+          "jurisdiction": "全国",
+          "source_url": "https://app.www.gov.cn/govdata/gov/202501/02/523227/article.html"
+        }
+      ]
+    },
+    {
+      "rule_id": "wage_cycle",
+      "group": "工时与工资",
+      "title": "工资发放与婚丧假工资",
+      "law_id": "LAW-CN-07",
+      "law_title": "工资支付暂行规定",
+      "article": "第七条",
+      "jurisdiction": "全国",
+      "summary": "工资至少每月支付一次，周、日、小时工资制可按相应周期支付。约定支付日遇节假日或休息日，应提前至最近的工作日。依法享受婚丧假时，单位按劳动合同规定的标准支付工资。",
+      "parameters": {
+        "max_general_interval_months": 1,
+        "pay_before_nonworking_due_date": true,
+        "marriage_or_bereavement_leave_paid": true
+      },
+      "citations": [
+        {
+          "law_id": "LAW-CN-07",
+          "law_title": "工资支付暂行规定",
+          "article": "第七条",
+          "jurisdiction": "全国",
+          "source_url": "https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020220105606656151693.pdf#page=1"
+        },
+        {
+          "law_id": "LAW-CN-07",
+          "law_title": "工资支付暂行规定",
+          "article": "第十一条",
+          "jurisdiction": "全国",
+          "source_url": "https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020220105606656151693.pdf#page=1"
+        },
+        {
+          "law_id": "LAW-CN-01",
+          "law_title": "中华人民共和国劳动法",
+          "article": "第五十一条",
+          "jurisdiction": "全国",
+          "source_url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d9aa750028b14b99a776cb93726a360d.html"
+        }
+      ]
+    },
+    {
+      "rule_id": "trial_length",
+      "group": "劳动合同",
+      "title": "试用期最长月数",
+      "law_id": "LAW-CN-02",
+      "law_title": "中华人民共和国劳动合同法",
+      "article": "第十九条",
+      "jurisdiction": "全国",
+      "summary": "期限不满3个月、以完成一定工作任务为期限或非全日制用工均不得约定。固定期限满3个月不满1年最多1个月，满1年不满3年最多2个月，满3年及无固定期限最多6个月。同一单位与同一劳动者限一次，试用期计入合同期限。",
+      "parameters": {
+        "unit": "月",
+        "prohibited_forms": [
+          "以完成一定工作任务为期限",
+          "非全日制"
+        ],
+        "fixed_term_months": [
+          {
+            "min_inclusive": 0,
+            "max_exclusive": 3,
+            "max_trial": 0
+          },
+          {
+            "min_inclusive": 3,
+            "max_exclusive": 12,
+            "max_trial": 1
+          },
+          {
+            "min_inclusive": 12,
+            "max_exclusive": 36,
+            "max_trial": 2
+          },
+          {
+            "min_inclusive": 36,
+            "max_exclusive": null,
+            "max_trial": 6
+          }
+        ],
+        "open_ended_max_trial": 6,
+        "max_times_same_parties": 1,
+        "included_in_contract": true
+      },
+      "citations": [
+        {
+          "law_id": "LAW-CN-02",
+          "law_title": "中华人民共和国劳动合同法",
+          "article": "第十九条",
+          "jurisdiction": "全国",
+          "source_url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html"
+        },
+        {
+          "law_id": "LAW-CN-02",
+          "law_title": "中华人民共和国劳动合同法",
+          "article": "第七十条",
+          "jurisdiction": "全国",
+          "source_url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html"
+        }
+      ]
+    },
+    {
+      "rule_id": "trial_pay",
+      "group": "劳动合同",
+      "title": "试用期工资双重约束",
+      "law_id": "LAW-CN-02",
+      "law_title": "中华人民共和国劳动合同法实施条例",
+      "article": "第十五条",
+      "jurisdiction": "全国",
+      "summary": "相同岗位最低档工资的80%或劳动合同约定工资的80%，并须达到适用地最低工资。先明确适用的工资参照，再与当地底线比较；履行地与注册地不同时按实施条例第十四条处理。",
+      "parameters": {
+        "alternatives": [
+          {
+            "base": "本单位相同岗位最低档工资",
+            "minimum_fraction": 0.8
+          },
+          {
+            "base": "劳动合同约定工资",
+            "minimum_fraction": 0.8
+          }
+        ],
+        "minimum_wage_floor": true,
+        "formula": "max(0.8 * applicable_reference_wage, applicable_monthly_minimum)",
+        "reference_selection": "需明确适用的参照；不由计算器自动选择较低者"
+      },
+      "citations": [
+        {
+          "law_id": "LAW-CN-02",
+          "law_title": "中华人民共和国劳动合同法实施条例",
+          "article": "第十五条",
+          "jurisdiction": "全国",
+          "source_url": "https://xzfg.moj.gov.cn/mobile/law/detail?LawID=284"
+        },
+        {
+          "law_id": "LAW-CN-02",
+          "law_title": "中华人民共和国劳动合同法",
+          "article": "第二十条",
+          "jurisdiction": "全国",
+          "source_url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html"
+        },
+        {
+          "law_id": "LAW-CN-02",
+          "law_title": "中华人民共和国劳动合同法实施条例",
+          "article": "第十四条",
+          "jurisdiction": "全国",
+          "source_url": "https://xzfg.moj.gov.cn/mobile/law/detail?LawID=284"
+        }
+      ]
+    },
+    {
+      "rule_id": "contract_writing",
+      "group": "劳动合同",
+      "title": "书面订立时限",
+      "law_id": "LAW-CN-02",
+      "law_title": "中华人民共和国劳动合同法",
+      "article": "第十条",
+      "jurisdiction": "全国",
+      "summary": "劳动关系自用工之日起建立，未同时订立书面合同的应在用工之日起1个月内订立。合同期限包括固定期限、无固定期限和以完成一定工作任务为期限。",
+      "parameters": {
+        "written_contract_within_months": 1,
+        "term_types": [
+          "固定期限",
+          "无固定期限",
+          "以完成一定工作任务为期限"
+        ]
+      },
+      "citations": [
+        {
+          "law_id": "LAW-CN-02",
+          "law_title": "中华人民共和国劳动合同法",
+          "article": "第十条",
+          "jurisdiction": "全国",
+          "source_url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html"
+        },
+        {
+          "law_id": "LAW-CN-02",
+          "law_title": "中华人民共和国劳动合同法",
+          "article": "第十二条",
+          "jurisdiction": "全国",
+          "source_url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html"
+        }
+      ]
+    },
+    {
+      "rule_id": "training_scope",
+      "group": "劳动合同",
+      "title": "专项培训服务期的约定条件",
+      "law_id": "LAW-CN-02",
+      "law_title": "中华人民共和国劳动合同法",
+      "article": "第二十二条",
+      "jurisdiction": "全国",
+      "summary": "单位提供专项培训费用，对劳动者进行专业技术培训的，可以订立协议约定服务期。",
+      "parameters": {
+        "requires": [
+          "用人单位提供专项培训费用",
+          "进行专业技术培训"
+        ],
+        "service_period_by_agreement": true
+      },
+      "citations": [
+        {
+          "law_id": "LAW-CN-02",
+          "law_title": "中华人民共和国劳动合同法",
+          "article": "第二十二条",
+          "jurisdiction": "全国",
+          "source_url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html"
+        }
+      ]
+    },
+    {
+      "rule_id": "dispatch_scope",
+      "group": "劳动合同",
+      "title": "派遣岗位与报酬",
+      "law_id": "LAW-CN-02",
+      "law_title": "中华人民共和国劳动合同法",
+      "article": "第六十六条",
+      "jurisdiction": "全国",
+      "summary": "派遣是补充用工，限临时性、辅助性、替代性岗位；临时性岗位存续不超过6个月。被派遣劳动者享有与用工单位劳动者同工同酬的权利。",
+      "parameters": {
+        "permitted_roles": [
+          "临时性",
+          "辅助性",
+          "替代性"
+        ],
+        "temporary_position_max_months": 6,
+        "equal_pay_for_equal_work": true
+      },
+      "citations": [
+        {
+          "law_id": "LAW-CN-02",
+          "law_title": "中华人民共和国劳动合同法",
+          "article": "第六十六条",
+          "jurisdiction": "全国",
+          "source_url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html"
+        },
+        {
+          "law_id": "LAW-CN-02",
+          "law_title": "中华人民共和国劳动合同法",
+          "article": "第六十三条",
+          "jurisdiction": "全国",
+          "source_url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html"
+        }
+      ]
+    },
+    {
+      "rule_id": "bj_overtime_base",
+      "group": "工时与工资",
+      "title": "北京加班工资基数",
+      "law_id": "LAW-BJ-01",
+      "law_title": "北京市工资支付规定",
+      "article": "第四十四条",
+      "jurisdiction": "北京",
+      "summary": "依次取劳动合同约定的本人工资标准、集体合同约定的加班基数、本人正常劳动应得工资；所得基数不得低于本市最低工资。",
+      "parameters": {
+        "priority": [
+          "劳动合同约定的本人工资标准",
+          "集体合同约定的加班工资基数",
+          "本人正常劳动应得工资"
+        ],
+        "monthly_floor": "适用期北京市月最低工资"
+      },
+      "citations": [
+        {
+          "law_id": "LAW-BJ-01",
+          "law_title": "北京市工资支付规定",
+          "article": "第四十四条",
+          "jurisdiction": "北京",
+          "source_url": "https://www.beijing.gov.cn/gongkai/zfxxgk/zc/gz/202112/t20211223_2570952.html"
+        },
+        {
+          "law_id": "LAW-BJ-01",
+          "law_title": "北京市工资支付规定",
+          "article": "第十四条",
+          "jurisdiction": "北京",
+          "source_url": "https://www.beijing.gov.cn/gongkai/zfxxgk/zc/gz/202112/t20211223_2570952.html"
+        },
+        {
+          "law_id": "LAW-CN-07",
+          "law_title": "人力资源社会保障部关于职工全年月平均工作时间和工资折算问题的通知",
+          "article": "二、",
+          "jurisdiction": "全国",
+          "source_url": "https://app.www.gov.cn/govdata/gov/202501/02/523227/article.html"
+        }
+      ]
+    },
+    {
+      "rule_id": "sh_overtime_base",
+      "group": "工时与工资",
+      "title": "上海加班与假期工资基数",
+      "law_id": "LAW-SH-01",
+      "law_title": "上海市企业工资支付办法",
+      "article": "九、",
+      "jurisdiction": "上海",
+      "summary": "取岗位正常出勤月工资。合同约定与实际履行不一致按实际履行；无劳动合同明确约定再看集体合同；两者均无约定，取正常出勤月工资（不含加班工资）的70%。基数不得低于市最低工资。排除年终奖、通勤、工作餐、住房补贴、中夜班及高温津贴、加班工资等特殊支付。",
+      "parameters": {
+        "effective_date": "2026-08-01",
+        "priority": [
+          "劳动合同明确约定的岗位月工资；实际履行不一致取实际岗位月工资",
+          "集体合同或工资专项集体合同明确约定的岗位月工资",
+          "正常出勤月依本办法第二项的工资（不含加班工资）乘0.70"
+        ],
+        "fallback_fraction": 0.7,
+        "monthly_floor": "适用期上海市月最低工资",
+        "exclusions": [
+          "年终奖",
+          "上下班交通补贴",
+          "工作餐补贴",
+          "住房补贴",
+          "中夜班津贴",
+          "夏季高温津贴",
+          "加班工资等特殊情况下支付的工资"
+        ]
+      },
+      "citations": [
+        {
+          "law_id": "LAW-SH-01",
+          "law_title": "上海市企业工资支付办法",
+          "article": "九、",
+          "jurisdiction": "上海",
+          "source_url": "https://rsj.sh.gov.cn/tgzfl_17732/20260731/t0035_1442850.html"
+        },
+        {
+          "law_id": "LAW-SH-01",
+          "law_title": "上海市企业工资支付办法",
+          "article": "十三、",
+          "jurisdiction": "上海",
+          "source_url": "https://rsj.sh.gov.cn/tgzfl_17732/20260731/t0035_1442850.html"
+        },
+        {
+          "law_id": "LAW-CN-07",
+          "law_title": "人力资源社会保障部关于职工全年月平均工作时间和工资折算问题的通知",
+          "article": "二、",
+          "jurisdiction": "全国",
+          "source_url": "https://app.www.gov.cn/govdata/gov/202501/02/523227/article.html"
+        }
+      ]
+    },
+    {
+      "rule_id": "sz_overtime_base",
+      "group": "工时与工资",
+      "title": "深圳正常工作时间工资",
+      "law_id": "LAW-SZ-01",
+      "law_title": "深圳市员工工资支付条例",
+      "article": "第四条",
+      "jurisdiction": "深圳",
+      "summary": "按劳动合同依法约定的本人正常工作时间工资。扣除加班工资、条文列举的特殊工作条件补助及其他依法不属于工资的费用；约定标准不得低于市最低工资。",
+      "parameters": {
+        "base": "本人正常工作时间工资",
+        "monthly_floor": "适用期深圳市月最低工资",
+        "exclusions": [
+          "加班工资",
+          "中班、夜班、高温、低温、井下、有毒有害等特殊工作条件下的补助",
+          "依法不属于工资的其他费用"
+        ]
+      },
+      "citations": [
+        {
+          "law_id": "LAW-SZ-01",
+          "law_title": "深圳市员工工资支付条例",
+          "article": "第四条",
+          "jurisdiction": "深圳",
+          "source_url": "https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html"
+        },
+        {
+          "law_id": "LAW-SZ-01",
+          "law_title": "深圳市员工工资支付条例",
+          "article": "第十八条",
+          "jurisdiction": "深圳",
+          "source_url": "https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html"
+        },
+        {
+          "law_id": "LAW-CN-07",
+          "law_title": "人力资源社会保障部关于职工全年月平均工作时间和工资折算问题的通知",
+          "article": "二、",
+          "jurisdiction": "全国",
+          "source_url": "https://app.www.gov.cn/govdata/gov/202501/02/523227/article.html"
+        }
+      ]
+    },
+    {
+      "rule_id": "bj_special_hours",
+      "group": "工时与工资",
+      "title": "北京特殊工时",
+      "law_id": "LAW-BJ-01",
+      "law_title": "北京市工资支付规定",
+      "article": "第十七条",
+      "jurisdiction": "北京",
+      "summary": "经批准的不定时工作制不适用北京市工资支付规定第十四条。经批准的综合计算工时，周期超时按150%，法定休假日工作按300%。",
+      "parameters": {
+        "irregular_standard_overtime_rule_applies": false,
+        "requires_approval": true,
+        "comprehensive_cycle_excess_multiplier": 1.5,
+        "comprehensive_holiday_multiplier": 3
+      },
+      "citations": [
+        {
+          "law_id": "LAW-BJ-01",
+          "law_title": "北京市工资支付规定",
+          "article": "第十七条",
+          "jurisdiction": "北京",
+          "source_url": "https://www.beijing.gov.cn/gongkai/zfxxgk/zc/gz/202112/t20211223_2570952.html"
+        },
+        {
+          "law_id": "LAW-BJ-01",
+          "law_title": "北京市工资支付规定",
+          "article": "第十六条",
+          "jurisdiction": "北京",
+          "source_url": "https://www.beijing.gov.cn/gongkai/zfxxgk/zc/gz/202112/t20211223_2570952.html"
+        },
+        {
+          "law_id": "LAW-BJ-01",
+          "law_title": "北京市工资支付规定",
+          "article": "第十四条",
+          "jurisdiction": "北京",
+          "source_url": "https://www.beijing.gov.cn/gongkai/zfxxgk/zc/gz/202112/t20211223_2570952.html"
+        }
+      ]
+    },
+    {
+      "rule_id": "sh_special_hours",
+      "group": "工时与工资",
+      "title": "上海特殊工时",
+      "law_id": "LAW-SH-01",
+      "law_title": "上海市企业工资支付办法",
+      "article": "十三、",
+      "jurisdiction": "上海",
+      "summary": "依法获批的不定时工时，法定休假节日工作按300%；获批的综合计算工时，周期超时按150%，法定休假节日工作按300%。",
+      "parameters": {
+        "requires_approval": true,
+        "irregular_public_holiday_multiplier": 3,
+        "comprehensive_cycle_excess_multiplier": 1.5,
+        "comprehensive_holiday_multiplier": 3
+      },
+      "citations": [
+        {
+          "law_id": "LAW-SH-01",
+          "law_title": "上海市企业工资支付办法",
+          "article": "十三、",
+          "jurisdiction": "上海",
+          "source_url": "https://rsj.sh.gov.cn/tgzfl_17732/20260731/t0035_1442850.html"
+        }
+      ]
+    },
+    {
+      "rule_id": "sz_special_hours",
+      "group": "工时与工资",
+      "title": "深圳特殊工时",
+      "law_id": "LAW-SZ-01",
+      "law_title": "深圳市员工工资支付条例",
+      "article": "第二十条",
+      "jurisdiction": "深圳",
+      "summary": "不定时工时法定休假节日工作按300%；综合计算工时周期超时按150%，法定休假节日工作按300%。",
+      "parameters": {
+        "irregular_public_holiday_multiplier": 3,
+        "comprehensive_cycle_excess_multiplier": 1.5,
+        "comprehensive_holiday_multiplier": 3
+      },
+      "citations": [
+        {
+          "law_id": "LAW-SZ-01",
+          "law_title": "深圳市员工工资支付条例",
+          "article": "第二十条",
+          "jurisdiction": "深圳",
+          "source_url": "https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html"
+        },
+        {
+          "law_id": "LAW-SZ-01",
+          "law_title": "深圳市员工工资支付条例",
+          "article": "第十九条",
+          "jurisdiction": "深圳",
+          "source_url": "https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html"
+        },
+        {
+          "law_id": "LAW-CN-01",
+          "law_title": "中华人民共和国劳动法",
+          "article": "第三十九条",
+          "jurisdiction": "全国",
+          "source_url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d9aa750028b14b99a776cb93726a360d.html"
+        }
+      ]
+    },
+    {
+      "rule_id": "medical_period",
+      "group": "医疗期与病假工资",
+      "title": "全国医疗期档位",
+      "law_id": "LAW-CN-05",
+      "law_title": "企业职工患病或非因工负伤医疗期规定",
+      "article": "第三条",
+      "jurisdiction": "全国",
+      "summary": "全国医疗期采用人工确认的实务口径。实际工作年限与本单位工作年限均按实际日期比较，不提前取整。七档区间左闭右开，整周年就高归档。 七档互斥，每组非负年限唯一命中一档。上海医疗期单独使用 sh_medical_period。",
+      "parameters": {
+        "required_inputs": [
+          "actual_service_years",
+          "employer_service_years"
+        ],
+        "validate": "0 <= employer_service_years <= actual_service_years",
+        "period_unit": "月",
+        "tenure_unit": "年",
+        "tiers": [
+          {
+            "actual_service_min": 0,
+            "actual_service_max": 10,
+            "employer_service_min": 0,
+            "employer_service_max": 5,
+            "months": 3
+          },
+          {
+            "actual_service_min": 0,
+            "actual_service_max": 10,
+            "employer_service_min": 5,
+            "employer_service_max": null,
+            "months": 6
+          },
+          {
+            "actual_service_min": 10,
+            "actual_service_max": null,
+            "employer_service_min": 0,
+            "employer_service_max": 5,
+            "months": 6
+          },
+          {
+            "actual_service_min": 10,
+            "actual_service_max": null,
+            "employer_service_min": 5,
+            "employer_service_max": 10,
+            "months": 9
+          },
+          {
+            "actual_service_min": 10,
+            "actual_service_max": null,
+            "employer_service_min": 10,
+            "employer_service_max": 15,
+            "months": 12
+          },
+          {
+            "actual_service_min": 10,
+            "actual_service_max": null,
+            "employer_service_min": 15,
+            "employer_service_max": 20,
+            "months": 18
+          },
+          {
+            "actual_service_min": 10,
+            "actual_service_max": null,
+            "employer_service_min": 20,
+            "employer_service_max": null,
+            "months": 24
+          }
+        ],
+        "endpoint_policy": "全国医疗期采用人工确认的实务口径。实际工作年限与本单位工作年限均按实际日期比较，不提前取整。七档区间左闭右开，整周年就高归档。",
+        "local_overrides": {
+          "上海": "sh_medical_period"
+        },
+        "lower_inclusive": true,
+        "upper_inclusive": false,
+        "automatic_tier_selection": true,
+        "review_id": "MED-BOUNDARY"
+      },
+      "citations": [
+        {
+          "law_id": "LAW-CN-05",
+          "law_title": "企业职工患病或非因工负伤医疗期规定",
+          "article": "第三条",
+          "jurisdiction": "全国",
+          "source_url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zcfg/content/post_8966051.html"
+        }
+      ],
+      "interpretation_sources": [
+        {
+          "title": "深圳人社局对国家档位的答复",
+          "source_url": "https://hrss.sz.gov.cn/zmhd/cjwt/cjwt/ldgx/content/post_12807890.html"
+        }
+      ]
+    },
+    {
+      "rule_id": "sh_medical_period",
+      "group": "医疗期与病假工资",
+      "title": "上海医疗期",
+      "law_id": "LAW-SH-01",
+      "law_title": "关于本市劳动者在履行劳动合同期间患病或者非因工负伤的医疗期标准的规定",
+      "article": "二、",
+      "jurisdiction": "上海",
+      "summary": "按本单位工作年限。第1年为3个月；满1年未满2年仍为3个月，之后每再满1年增1个月，通常最多24个月。适用更长的约定时从其约定；规定施行前已履行的合同按当时规定。",
+      "parameters": {
+        "usual_formula": "min(24, 3 + max(0, completed_employer_years - 1))",
+        "completed_employer_years_unit": "整年",
+        "period_unit": "月",
+        "higher_agreed_terms_apply": true,
+        "scope": "2015-05-01起按本规定执行的一般情形",
+        "valid_through": "2030-06-30"
+      },
+      "citations": [
+        {
+          "law_id": "LAW-SH-01",
+          "law_title": "关于本市劳动者在履行劳动合同期间患病或者非因工负伤的医疗期标准的规定",
+          "article": "二、",
+          "jurisdiction": "上海",
+          "source_url": "https://www.shanghai.gov.cn/nw38936/20200821/0001-38936_44821.html"
+        },
+        {
+          "law_id": "LAW-SH-01",
+          "law_title": "关于本市劳动者在履行劳动合同期间患病或者非因工负伤的医疗期标准的规定",
+          "article": "四、",
+          "jurisdiction": "上海",
+          "source_url": "https://www.shanghai.gov.cn/nw38936/20200821/0001-38936_44821.html"
+        },
+        {
+          "law_id": "LAW-SH-01",
+          "law_title": "关于本市劳动者在履行劳动合同期间患病或者非因工负伤的医疗期标准的规定",
+          "article": "六、",
+          "jurisdiction": "上海",
+          "source_url": "https://www.shanghai.gov.cn/nw38936/20200821/0001-38936_44821.html"
+        }
+      ],
+      "interpretation_sources": [
+        {
+          "title": "上海人社局整周年算例",
+          "source_url": "https://rsj.sh.gov.cn/trdhy_17355/20260805/269b2b8831de4d27ac30246a832c2bac.html"
+        },
+        {
+          "title": "医疗期规定延效通知",
+          "source_url": "https://www.shanghai.gov.cn/nw12344/20250321/e8ad21ef789c4499aa54bf1fd5f6f972.html"
+        }
+      ]
+    },
+    {
+      "rule_id": "sick_floor",
+      "group": "医疗期与病假工资",
+      "title": "国家病假工资底线",
+      "law_id": "LAW-CN-05",
+      "law_title": "关于贯彻执行《中华人民共和国劳动法》若干问题的意见",
+      "article": "第59条（原文序号59．）",
+      "jurisdiction": "全国",
+      "summary": "规定医疗期内，病假工资或疾病救济费可低于当地最低工资，但不得低于当地最低工资的80%。月额需按地区、生效期读取。",
+      "parameters": {
+        "minimum_wage_fraction": 0.8,
+        "benchmark": "monthly_minimum_wage",
+        "period": "规定医疗期内",
+        "comparison_basis": "整月可比月额"
+      },
+      "citations": [
+        {
+          "law_id": "LAW-CN-05",
+          "law_title": "关于贯彻执行《中华人民共和国劳动法》若干问题的意见",
+          "article": "第59条（原文序号59．）",
+          "jurisdiction": "全国",
+          "source_url": "https://hrss.jl.gov.cn/ldgx/ldyggl/201608/t20160824_2401358.html"
+        }
+      ]
+    },
+    {
+      "rule_id": "bj_sick_floor",
+      "group": "医疗期与病假工资",
+      "title": "北京病假工资",
+      "law_id": "LAW-BJ-01",
+      "law_title": "北京市工资支付规定",
+      "article": "第二十一条",
+      "jurisdiction": "北京",
+      "summary": "病休期间依据劳动合同或集体合同支付，同时达到北京市最低工资的80%。",
+      "parameters": {
+        "agreed_pay_source": [
+          "劳动合同",
+          "集体合同"
+        ],
+        "monthly_minimum_wage_fraction": 0.8,
+        "formula": "max(agreed_sick_pay, 0.8 * local_monthly_minimum)"
+      },
+      "citations": [
+        {
+          "law_id": "LAW-BJ-01",
+          "law_title": "北京市工资支付规定",
+          "article": "第二十一条",
+          "jurisdiction": "北京",
+          "source_url": "https://www.beijing.gov.cn/gongkai/zfxxgk/zc/gz/202112/t20211223_2570952.html"
+        },
+        {
+          "law_id": "LAW-CN-05",
+          "law_title": "关于贯彻执行《中华人民共和国劳动法》若干问题的意见",
+          "article": "第59条（原文序号59．）",
+          "jurisdiction": "全国",
+          "source_url": "https://hrss.jl.gov.cn/ldgx/ldyggl/201608/t20160824_2401358.html"
+        }
+      ]
+    },
+    {
+      "rule_id": "sh_sick_floor",
+      "group": "医疗期与病假工资",
+      "title": "上海病假工资现行底线",
+      "law_id": "LAW-CN-05",
+      "law_title": "关于贯彻执行《中华人民共和国劳动法》若干问题的意见",
+      "article": "第59条（原文序号59．）",
+      "jurisdiction": "上海",
+      "summary": "沪劳保发〔1995〕83号与沪劳保保发〔2000〕14号的有效期截至2026-08-15。旧阶梯仅在 historical_context 中供追溯，不参与现行计算。 仅输出上海现行假期工资基数和规定医疗期内当地最低工资80%的底线。强制置信标黄，提示转 HR 确认或联网复核属地最新官方口径。",
+      "parameters": {
+        "monthly_minimum_wage_fraction": 0.8,
+        "base_rule_id": "sh_overtime_base",
+        "current_mandatory_tenure_coefficients": null,
+        "automatic_tenure_calculation": false,
+        "review_id": "SH-SICK-TIERS",
+        "confidence_indicator": "yellow",
+        "mandatory_confidence_flag": true,
+        "confirmation_options": [
+          "转 HR 确认",
+          "联网复核属地最新官方口径"
+        ],
+        "output_scope": [
+          "现行假期工资基数",
+          "规定医疗期内当地最低工资80%的底线"
+        ]
+      },
+      "citations": [
+        {
+          "law_id": "LAW-CN-05",
+          "law_title": "关于贯彻执行《中华人民共和国劳动法》若干问题的意见",
+          "article": "第59条（原文序号59．）",
+          "jurisdiction": "全国",
+          "source_url": "https://hrss.jl.gov.cn/ldgx/ldyggl/201608/t20160824_2401358.html"
+        },
+        {
+          "law_id": "LAW-SH-01",
+          "law_title": "上海市企业工资支付办法",
+          "article": "九、",
+          "jurisdiction": "上海",
+          "source_url": "https://rsj.sh.gov.cn/tgzfl_17732/20260731/t0035_1442850.html"
+        }
+      ],
+      "interpretation_sources": [
+        {
+          "title": "两份旧文件的有效期",
+          "source_url": "https://rsj.sh.gov.cn/tqt_17733/20210508/t0035_1399394.html"
+        },
+        {
+          "title": "2026年延长有效期清单",
+          "source_url": "https://www.shanghai.gov.cn/gwk/search/content/t0035_1442792"
+        }
+      ]
+    },
+    {
+      "rule_id": "sz_sick_floor",
+      "group": "医疗期与病假工资",
+      "title": "深圳病伤假期工资",
+      "law_id": "LAW-SZ-01",
+      "law_title": "深圳市员工工资支付条例",
+      "article": "第二十三条",
+      "jurisdiction": "深圳",
+      "summary": "法定医疗期内，按两项底线取较高者：本人正常工作时间工资60%、本市最低工资80%。两者均按可比期间核对。",
+      "parameters": {
+        "normal_wage_fraction": 0.6,
+        "monthly_minimum_wage_fraction": 0.8,
+        "comparison": "max",
+        "monthly_floor_formula": "max(0.6 * normal_monthly_wage, 0.8 * local_monthly_minimum)"
+      },
+      "citations": [
+        {
+          "law_id": "LAW-SZ-01",
+          "law_title": "深圳市员工工资支付条例",
+          "article": "第二十三条",
+          "jurisdiction": "深圳",
+          "source_url": "https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html"
+        },
+        {
+          "law_id": "LAW-SZ-01",
+          "law_title": "深圳市员工工资支付条例",
+          "article": "第四条",
+          "jurisdiction": "深圳",
+          "source_url": "https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html"
+        }
+      ]
+    },
+    {
+      "rule_id": "national_marriage",
+      "group": "婚育假与哺乳时间",
+      "title": "全国私营企业婚假",
+      "law_id": "LAW-CN-01",
+      "law_title": "中华人民共和国劳动法",
+      "article": "第五十一条",
+      "jurisdiction": "全国",
+      "summary": "劳动法确认婚假期间依法支付工资，未对私营企业统一规定具体天数。无地方规定时常参照1至3天；三地按各自地方规定或官方执行口径读取。",
+      "parameters": {
+        "uniform_statutory_days": null,
+        "customary_reference_days": {
+          "min": 1,
+          "max": 3
+        },
+        "local_rule_first": true
+      },
+      "citations": [
+        {
+          "law_id": "LAW-CN-01",
+          "law_title": "中华人民共和国劳动法",
+          "article": "第五十一条",
+          "jurisdiction": "全国",
+          "source_url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d9aa750028b14b99a776cb93726a360d.html"
+        },
+        {
+          "law_id": "LAW-CN-07",
+          "law_title": "工资支付暂行规定",
+          "article": "第十一条",
+          "jurisdiction": "全国",
+          "source_url": "https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020220105606656151693.pdf#page=1"
+        }
+      ],
+      "interpretation_sources": [
+        {
+          "title": "中国法律服务网关于非国营企业婚假",
+          "source_url": "https://know.12348.gov.cn/s/relate/?qid=5c0dc15336aec51fe4e9dada"
+        }
+      ]
+    },
+    {
+      "rule_id": "national_maternity",
+      "group": "婚育假与哺乳时间",
+      "title": "国家基础产假",
+      "law_id": "LAW-CN-06",
+      "law_title": "女职工劳动保护特别规定",
+      "article": "第七条",
+      "jurisdiction": "全国",
+      "summary": "生育享98天，其中产前可休15天。难产增加15天，多胞胎每多生育1个增加15天；地方标准另见当地法源。",
+      "parameters": {
+        "base_days": 98,
+        "prenatal_included_up_to_days": 15,
+        "difficult_delivery_add_days": 15,
+        "extra_infant_add_days": 15,
+        "unit": "日"
+      },
+      "citations": [
+        {
+          "law_id": "LAW-CN-06",
+          "law_title": "女职工劳动保护特别规定",
+          "article": "第七条",
+          "jurisdiction": "全国",
+          "source_url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=343"
+        }
+      ]
+    },
+    {
+      "rule_id": "national_loss_feed",
+      "group": "婚育假与哺乳时间",
+      "title": "流产假与哺乳时间",
+      "law_id": "LAW-CN-06",
+      "law_title": "女职工劳动保护特别规定",
+      "article": "第七条",
+      "jurisdiction": "全国",
+      "summary": "怀孕未满4个月流产有15天，满4个月有42天。哺乳未满1周岁婴儿，每天劳动时间内安排1小时，多胞胎每多哺乳1个婴儿每天再增1小时。",
+      "parameters": {
+        "miscarriage_days": [
+          {
+            "gestation_months_min_inclusive": 0,
+            "gestation_months_max_exclusive": 4,
+            "days": 15
+          },
+          {
+            "gestation_months_min_inclusive": 4,
+            "gestation_months_max_exclusive": null,
+            "days": 42
+          }
+        ],
+        "nursing_child_age_years_max_exclusive": 1,
+        "nursing_hours_per_workday": 1,
+        "extra_nursing_hours_per_additional_infant": 1
+      },
+      "citations": [
+        {
+          "law_id": "LAW-CN-06",
+          "law_title": "女职工劳动保护特别规定",
+          "article": "第七条",
+          "jurisdiction": "全国",
+          "source_url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=343"
+        },
+        {
+          "law_id": "LAW-CN-06",
+          "law_title": "女职工劳动保护特别规定",
+          "article": "第九条",
+          "jurisdiction": "全国",
+          "source_url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=343"
+        }
+      ]
+    },
+    {
+      "rule_id": "national_family_local",
+      "group": "婚育假与哺乳时间",
+      "title": "地方延长生育假、陪产假和育儿假",
+      "law_id": "LAW-CN-06",
+      "law_title": "中华人民共和国人口与计划生育法",
+      "article": "第二十五条",
+      "jurisdiction": "全国",
+      "summary": "符合规定生育可享受延长生育假的奖励或其他福利，国家支持有条件的地方设父母育儿假。陪产、育儿及延长生育假天数由地方规定，全国层级留空。",
+      "parameters": {
+        "uniform_paternity_days": null,
+        "uniform_parental_days_per_parent_year": null,
+        "uniform_extended_maternity_days": null,
+        "resolve_by": "适用地的现行规定"
+      },
+      "citations": [
+        {
+          "law_id": "LAW-CN-06",
+          "law_title": "中华人民共和国人口与计划生育法",
+          "article": "第二十五条",
+          "jurisdiction": "全国",
+          "source_url": "https://wsjk.ln.gov.cn/wsjk/zfxxgk/fdzdgknr/lzyj/fl/2025102214553999995/index.shtml"
+        }
+      ]
+    },
+    {
+      "rule_id": "bj_marriage",
+      "group": "婚育假与哺乳时间",
+      "title": "北京婚假",
+      "law_id": "LAW-BJ-01",
+      "law_title": "北京市人口与计划生育条例",
+      "article": "第十六条",
+      "jurisdiction": "北京",
+      "summary": "依法登记在原有婚假基础上增加7日。北京市人社局将原有1至3日和增加的7日均按工作日解释，合计一般8至10个工作日。",
+      "parameters": {
+        "base_days_range": [
+          1,
+          3
+        ],
+        "extra_days": 7,
+        "usual_total_days_range": [
+          8,
+          10
+        ],
+        "unit": "工作日"
+      },
+      "citations": [
+        {
+          "law_id": "LAW-BJ-01",
+          "law_title": "北京市人口与计划生育条例",
+          "article": "第十六条",
+          "jurisdiction": "北京",
+          "source_url": "https://www.beijing.gov.cn/zhengce/dfxfg/202111/t20211126_2546761.html"
+        }
+      ],
+      "interpretation_sources": [
+        {
+          "title": "北京市人社局计日答复",
+          "source_url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202504/t20250416_4066258.html"
+        }
+      ]
+    },
+    {
+      "rule_id": "bj_family",
+      "group": "婚育假与哺乳时间",
+      "title": "北京生育、陪产及育儿假",
+      "law_id": "LAW-BJ-01",
+      "law_title": "北京市人口与计划生育条例",
+      "article": "第十九条",
+      "jurisdiction": "北京",
+      "summary": "普通单胎顺产98＋60＝158天，陪产15天，按自然日；子女满3周岁前父母每人每周年5个工作日。女方经单位同意可另增1至3个月。夫妻经双方单位同意可调配，女方减少的延长假可转给男方，双方育儿假合计不超过10个工作日。",
+      "parameters": {
+        "base_days": 98,
+        "extension_name": "延长生育假",
+        "extension_days": 60,
+        "ordinary_total_days": 158,
+        "paternity_days": 15,
+        "birth_leave_unit": "自然日",
+        "parental_days_each": 5,
+        "parental_unit": "工作日",
+        "child_age_years_max_exclusive": 3,
+        "year_basis": "子女周年",
+        "additional_by_approval_months": [
+          1,
+          3
+        ],
+        "transfer_requires_both_employers_agree": true,
+        "parental_family_transfer_cap_days": 10
+      },
+      "citations": [
+        {
+          "law_id": "LAW-BJ-01",
+          "law_title": "北京市人口与计划生育条例",
+          "article": "第十九条",
+          "jurisdiction": "北京",
+          "source_url": "https://www.beijing.gov.cn/zhengce/dfxfg/202111/t20211126_2546761.html"
+        },
+        {
+          "law_id": "LAW-CN-06",
+          "law_title": "女职工劳动保护特别规定",
+          "article": "第七条",
+          "jurisdiction": "全国",
+          "source_url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=343"
+        }
+      ],
+      "interpretation_sources": [
+        {
+          "title": "北京生育假计日答复",
+          "source_url": "https://www.bjfsh.gov.cn/zsk/zcwd/202507/t20250723_40091042.shtml"
+        }
+      ]
+    },
+    {
+      "rule_id": "sh_marriage",
+      "group": "婚育假与哺乳时间",
+      "title": "上海婚假",
+      "law_id": "LAW-SH-01",
+      "law_title": "上海市人口与计划生育条例",
+      "article": "第三十一条",
+      "jurisdiction": "上海",
+      "summary": "国家通常口径3天，加地方7天，通常共10天。增加假期一般合并连续使用，增加的7天遇法定节假日顺延。",
+      "parameters": {
+        "base_days": 3,
+        "extra_days": 7,
+        "usual_total_days": 10,
+        "extra_leave_extend_for_public_holiday": true
+      },
+      "citations": [
+        {
+          "law_id": "LAW-SH-01",
+          "law_title": "上海市人口与计划生育条例",
+          "article": "第三十一条",
+          "jurisdiction": "上海",
+          "source_url": "https://www.shanghai.gov.cn/jcsfbrkcqjhfzzh/20230621/c440fb200a9b48da87aed931e369792f.html"
+        },
+        {
+          "law_id": "LAW-SH-01",
+          "law_title": "上海市计划生育奖励与补助若干规定",
+          "article": "第二条",
+          "jurisdiction": "上海",
+          "source_url": "https://www.shanghai.gov.cn/zjfcsj/20250709/87151565cd6246c99854c129797d178c_af4.html"
+        }
+      ],
+      "interpretation_sources": [
+        {
+          "title": "上海市人社局婚假答复",
+          "source_url": "https://rsj.sh.gov.cn/tmsztc_17502/20200617/t0035_1379442.html"
+        }
+      ]
+    },
+    {
+      "rule_id": "sh_family",
+      "group": "婚育假与哺乳时间",
+      "title": "上海生育、陪产及育儿假",
+      "law_id": "LAW-SH-01",
+      "law_title": "上海市人口与计划生育条例",
+      "article": "第三十一条",
+      "jurisdiction": "上海",
+      "summary": "普通单胎顺产98＋60＝158天，配偶陪产10天。生育假一般与产假连续使用，陪产假在产妇产假期间连续使用；60天生育假及10天陪产假遇法定节假日顺延。子女满3周岁前，父母每人、每孩、每周年5天育儿假，可分次使用。",
+      "parameters": {
+        "base_days": 98,
+        "extension_name": "生育假",
+        "extension_days": 60,
+        "ordinary_total_days": 158,
+        "paternity_days": 10,
+        "public_holiday_extends": [
+          "生育假",
+          "配偶陪产假"
+        ],
+        "parental_days_each_per_child": 5,
+        "parental_unit": "天（条例原文）",
+        "child_age_years_max_exclusive": 3,
+        "year_basis": "子女出生日起的周年",
+        "per_child_cumulative": true
+      },
+      "citations": [
+        {
+          "law_id": "LAW-SH-01",
+          "law_title": "上海市人口与计划生育条例",
+          "article": "第三十一条",
+          "jurisdiction": "上海",
+          "source_url": "https://www.shanghai.gov.cn/jcsfbrkcqjhfzzh/20230621/c440fb200a9b48da87aed931e369792f.html"
+        },
+        {
+          "law_id": "LAW-SH-01",
+          "law_title": "上海市计划生育奖励与补助若干规定",
+          "article": "第二条",
+          "jurisdiction": "上海",
+          "source_url": "https://www.shanghai.gov.cn/zjfcsj/20250709/87151565cd6246c99854c129797d178c_af4.html"
+        },
+        {
+          "law_id": "LAW-SH-01",
+          "law_title": "上海市计划生育奖励与补助若干规定",
+          "article": "第三条",
+          "jurisdiction": "上海",
+          "source_url": "https://www.shanghai.gov.cn/zjfcsj/20250709/87151565cd6246c99854c129797d178c_af4.html"
+        },
+        {
+          "law_id": "LAW-CN-06",
+          "law_title": "女职工劳动保护特别规定",
+          "article": "第七条",
+          "jurisdiction": "全国",
+          "source_url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=343"
+        }
+      ]
+    },
+    {
+      "rule_id": "sz_marriage",
+      "group": "婚育假与哺乳时间",
+      "title": "深圳婚假",
+      "law_id": "LAW-SZ-01",
+      "law_title": "广东省职工假期待遇和死亡抚恤待遇规定",
+      "article": "三、",
+      "jurisdiction": "深圳",
+      "summary": "职工本人结婚享3天，双方不在一地工作，可依路程另给路程假。婚假原则上一次连续安排，遇法定休假日、休息日不增加天数。",
+      "parameters": {
+        "days": 3,
+        "unit": "自然日",
+        "extend_for_public_holiday": false,
+        "extend_for_rest_day": false,
+        "separate_travel_leave_possible": true
+      },
+      "citations": [
+        {
+          "law_id": "LAW-SZ-01",
+          "law_title": "广东省职工假期待遇和死亡抚恤待遇规定",
+          "article": "三、",
+          "jurisdiction": "深圳",
+          "source_url": "https://td.gd.gov.cn/attachment/0/532/532579/4262630.pdf#page=1"
+        },
+        {
+          "law_id": "LAW-SZ-01",
+          "law_title": "广东省职工假期待遇和死亡抚恤待遇规定",
+          "article": "九、",
+          "jurisdiction": "深圳",
+          "source_url": "https://td.gd.gov.cn/attachment/0/532/532579/4262630.pdf#page=1"
+        }
+      ]
+    },
+    {
+      "rule_id": "sz_family",
+      "group": "婚育假与哺乳时间",
+      "title": "深圳奖励假、陪产及育儿假",
+      "law_id": "LAW-SZ-01",
+      "law_title": "广东省人口与计划生育条例",
+      "article": "第三十条",
+      "jurisdiction": "深圳",
+      "summary": "普通单胎顺产98＋80＝178天，陪产15天；子女3周岁以内，父母每人每周年10天育儿假。广东上述假期遇法定休假日、休息日不另增加天数；育儿假可拆分，原则上不超过2次。",
+      "parameters": {
+        "base_days": 98,
+        "extension_name": "奖励假",
+        "extension_days": 80,
+        "ordinary_total_days": 178,
+        "paternity_days": 15,
+        "parental_days_each": 10,
+        "year_basis": "子女周年",
+        "child_age_years_max_exclusive": 3,
+        "unit": "自然日",
+        "parental_usual_max_spells": 2,
+        "extend_for_public_holiday": false,
+        "extend_for_rest_day": false
+      },
+      "citations": [
+        {
+          "law_id": "LAW-SZ-01",
+          "law_title": "广东省人口与计划生育条例",
+          "article": "第三十条",
+          "jurisdiction": "深圳",
+          "source_url": "https://www.thnet.gov.cn/zwfw/zdfw/syfw/xgzc/content/post_10083857.html"
+        },
+        {
+          "law_id": "LAW-SZ-01",
+          "law_title": "广东省职工假期待遇和死亡抚恤待遇规定",
+          "article": "九、",
+          "jurisdiction": "深圳",
+          "source_url": "https://td.gd.gov.cn/attachment/0/532/532579/4262630.pdf#page=1"
+        },
+        {
+          "law_id": "LAW-SZ-01",
+          "law_title": "广东省实施《女职工劳动保护特别规定》办法",
+          "article": "第十一条",
+          "jurisdiction": "深圳",
+          "source_url": "https://rsj.gz.gov.cn/zcfg/flfg/content/post_10775356.html"
+        },
+        {
+          "law_id": "LAW-CN-06",
+          "law_title": "女职工劳动保护特别规定",
+          "article": "第七条",
+          "jurisdiction": "全国",
+          "source_url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=343"
+        }
+      ],
+      "interpretation_sources": [
+        {
+          "title": "深圳市人社局周年算法",
+          "source_url": "https://hrss.sz.gov.cn/zmhd/cjwt/cjwt/ldgx/content/post_11266514.html"
+        }
+      ]
+    },
+    {
+      "rule_id": "sz_maternity_additions",
+      "group": "婚育假与哺乳时间",
+      "title": "广东难产、多胞胎与流产假",
+      "law_id": "LAW-SZ-01",
+      "law_title": "广东省实施《女职工劳动保护特别规定》办法",
+      "article": "第十一条",
+      "jurisdiction": "深圳",
+      "summary": "广东难产增30天。多胞胎每多1个婴儿增15天。未满4个月终止妊娠按医疗机构意见给15至30天，满4个月未满7个月给42天，满7个月给75天。",
+      "parameters": {
+        "difficult_delivery_add_days": 30,
+        "extra_infant_add_days": 15,
+        "early_loss_days": {
+          "under_4_months_min": 15,
+          "under_4_months_max": 30,
+          "requires_medical_opinion": true
+        },
+        "from_4_to_under_7_months_days": 42,
+        "from_7_months_days": 75
+      },
+      "citations": [
+        {
+          "law_id": "LAW-SZ-01",
+          "law_title": "广东省实施《女职工劳动保护特别规定》办法",
+          "article": "第十一条",
+          "jurisdiction": "深圳",
+          "source_url": "https://rsj.gz.gov.cn/zcfg/flfg/content/post_10775356.html"
+        }
+      ]
+    },
+    {
+      "rule_id": "social_enrollment",
+      "group": "社会保险与住房公积金",
+      "title": "五险、登记与缴费",
+      "law_id": "LAW-CN-08",
+      "law_title": "中华人民共和国社会保险法",
+      "article": "第五十八条",
+      "jurisdiction": "全国",
+      "summary": "基本养老、基本医疗、工伤、失业、生育构成五项保险。单位应自用工日起30日内申请职工参保登记，按时足额缴费，代扣代缴职工应缴部分并按月告知明细。",
+      "parameters": {
+        "registration_within_days": 30,
+        "insurance_types": [
+          "基本养老保险",
+          "基本医疗保险",
+          "工伤保险",
+          "失业保险",
+          "生育保险"
+        ],
+        "employee_contribution_details_frequency": "月"
+      },
+      "citations": [
+        {
+          "law_id": "LAW-CN-08",
+          "law_title": "中华人民共和国社会保险法",
+          "article": "第五十八条",
+          "jurisdiction": "全国",
+          "source_url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html"
+        },
+        {
+          "law_id": "LAW-CN-08",
+          "law_title": "中华人民共和国社会保险法",
+          "article": "第二条",
+          "jurisdiction": "全国",
+          "source_url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html"
+        },
+        {
+          "law_id": "LAW-CN-08",
+          "law_title": "中华人民共和国社会保险法",
+          "article": "第六十条",
+          "jurisdiction": "全国",
+          "source_url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html"
+        }
+      ]
+    },
+    {
+      "rule_id": "social_base",
+      "group": "社会保险与住房公积金",
+      "title": "社保缴费基数原则",
+      "law_id": "LAW-CN-08",
+      "law_title": "降低社会保险费率综合方案",
+      "article": "三、",
+      "jurisdiction": "全国",
+      "summary": "各省按城镇非私营与私营单位就业人员平均工资加权计算的全口径城镇单位就业人员平均工资核定社保个人缴费基数上下限。基本养老保险分别按单位工资总额、职工本人工资的一定比例缴纳，具体基数口径和当年上下限查当地年度通知。",
+      "parameters": {
+        "average_wage_measure": "全口径城镇单位就业人员平均工资",
+        "annual_amounts_source": "当地官方年度通知",
+        "hardcode_annual_amounts": false
+      },
+      "citations": [
+        {
+          "law_id": "LAW-CN-08",
+          "law_title": "降低社会保险费率综合方案",
+          "article": "三、",
+          "jurisdiction": "全国",
+          "source_url": "https://fgk.chinatax.gov.cn/zcfgk/c102440/c5194865/content.html"
+        },
+        {
+          "law_id": "LAW-CN-08",
+          "law_title": "中华人民共和国社会保险法",
+          "article": "第十二条",
+          "jurisdiction": "全国",
+          "source_url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html"
+        }
+      ]
+    },
+    {
+      "rule_id": "housing_rates",
+      "group": "社会保险与住房公积金",
+      "title": "公积金单位和职工缴存比例",
+      "law_id": "LAW-CN-08",
+      "law_title": "住房公积金管理条例",
+      "article": "第十八条",
+      "jurisdiction": "全国",
+      "summary": "通常单位和职工各自不低于5%；地区规定的上限最高为12%。单位在5%至当地上限之间确定。困难单位依条例第二十条履行申请、审核、批准程序后可降低比例或缓缴。",
+      "parameters": {
+        "applies_to": [
+          "单位",
+          "职工"
+        ],
+        "ordinary_min_fraction": 0.05,
+        "national_ceiling_fraction": 0.12,
+        "local_max_may_be_lower": true,
+        "exception_requires_approval": true
+      },
+      "citations": [
+        {
+          "law_id": "LAW-CN-08",
+          "law_title": "住房公积金管理条例",
+          "article": "第十八条",
+          "jurisdiction": "全国",
+          "source_url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=1822"
+        },
+        {
+          "law_id": "LAW-CN-08",
+          "law_title": "住房城乡建设部 财政部 人民银行关于改进住房公积金缴存机制进一步降低企业成本的通知",
+          "article": "三、",
+          "jurisdiction": "全国",
+          "source_url": "https://www.beijing.gov.cn/zhengce/zhengcefagui/201905/t20190522_61163.html"
+        },
+        {
+          "law_id": "LAW-CN-08",
+          "law_title": "住房公积金管理条例",
+          "article": "第二十条",
+          "jurisdiction": "全国",
+          "source_url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=1822"
+        }
+      ],
+      "interpretation_sources": [
+        {
+          "title": "2026年国务院修订决定",
+          "source_url": "https://www.mee.gov.cn/zcwj/gwywj/202608/t20260820_1164286.shtml"
+        }
+      ]
+    },
+    {
+      "rule_id": "housing_base",
+      "group": "社会保险与住房公积金",
+      "title": "公积金月缴存额与基数",
+      "law_id": "LAW-CN-08",
+      "law_title": "住房公积金管理条例",
+      "article": "第十六条",
+      "jurisdiction": "全国",
+      "summary": "通常以职工本人上一年度月平均工资分别乘个人、单位缴存比例。新参加工作者从第2个月开始，按当月工资计算；新调入者从调入单位发工资之日按当月工资计算。缴存基数原则上不得高于工作地设区城市上年度职工月平均工资的3倍，具体年度金额查当地公告。",
+      "parameters": {
+        "usual_base": "职工本人上年度月平均工资",
+        "individual_formula": "applicable_wage_base * employee_rate",
+        "employer_formula": "applicable_wage_base * employer_rate",
+        "new_to_work_first_month_index": 2,
+        "transfer_start": "调入单位发放工资之日",
+        "new_or_transfer_base": "职工本人当月工资",
+        "ceiling_multiple_of_local_previous_year_average": 3,
+        "hardcode_annual_amounts": false
+      },
+      "citations": [
+        {
+          "law_id": "LAW-CN-08",
+          "law_title": "住房公积金管理条例",
+          "article": "第十六条",
+          "jurisdiction": "全国",
+          "source_url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=1822"
+        },
+        {
+          "law_id": "LAW-CN-08",
+          "law_title": "住房公积金管理条例",
+          "article": "第十七条",
+          "jurisdiction": "全国",
+          "source_url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=1822"
+        },
+        {
+          "law_id": "LAW-CN-08",
+          "law_title": "住房城乡建设部 财政部 人民银行关于改进住房公积金缴存机制进一步降低企业成本的通知",
+          "article": "二、",
+          "jurisdiction": "全国",
+          "source_url": "https://www.beijing.gov.cn/zhengce/zhengcefagui/201905/t20190522_61163.html"
+        }
+      ]
+    },
+    {
+      "rule_id": "prenatal_check",
+      "group": "婚育假与哺乳时间",
+      "title": "产前检查",
+      "law_id": "LAW-CN-06",
+      "law_title": "女职工劳动保护特别规定",
+      "article": "第六条",
+      "jurisdiction": "全国",
+      "summary": "怀孕女职工在劳动时间内进行产前检查，所需时间计入劳动时间。该款未设统一的每次小时数或假期天数。",
+      "parameters": {
+        "count_as_work_time": true,
+        "fixed_days": null
+      },
+      "citations": [
+        {
+          "law_id": "LAW-CN-06",
+          "law_title": "女职工劳动保护特别规定",
+          "article": "第六条",
+          "jurisdiction": "全国",
+          "source_url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=343"
+        }
+      ]
+    },
+    {
+      "rule_id": "open_ended_contract",
+      "group": "劳动合同",
+      "title": "无固定期限合同订立",
+      "law_id": "LAW-CN-02",
+      "law_title": "中华人民共和国劳动合同法",
+      "article": "第十四条",
+      "jurisdiction": "全国",
+      "summary": "双方可以协商订立。劳动者提出或同意续订、订立且未提出固定期限合同的，三类法定情形应订立：在本单位连续工作满10年；初行合同制或国企改制重订时在本单位连续满10年且距法定退休年龄不足10年；连续订立二次固定期限合同、无第十四条第二款第三项所引情形并续订。自用工满一年未订书面合同，视为已订立。",
+      "parameters": {
+        "mutual_agreement": true,
+        "continuous_years_min": 10,
+        "restructuring_years_to_retirement_max_exclusive": 10,
+        "successive_fixed_contracts": 2,
+        "unwritten_deemed_after_years": 1,
+        "dispute_route": "red_handoff"
+      },
+      "citations": [
+        {
+          "law_id": "LAW-CN-02",
+          "law_title": "中华人民共和国劳动合同法",
+          "article": "第十四条",
+          "jurisdiction": "全国",
+          "source_url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html"
+        }
+      ]
+    },
+    {
+      "rule_id": "dispatch_share_cap",
+      "group": "劳动合同",
+      "title": "派遣人数上限",
+      "law_id": "LAW-CN-02",
+      "law_title": "劳务派遣暂行规定",
+      "article": "第四条",
+      "jurisdiction": "全国",
+      "summary": "按可依法订立劳动合同的用工单位核算。派遣人数不得超过用工总量的10%，分母为本单位订立劳动合同人数与使用的被派遣劳动者人数之和。",
+      "parameters": {
+        "max_fraction": 0.1,
+        "formula": "dispatched <= 0.10 * (direct + dispatched)"
+      },
+      "citations": [
+        {
+          "law_id": "LAW-CN-02",
+          "law_title": "劳务派遣暂行规定",
+          "article": "第四条",
+          "jurisdiction": "全国",
+          "source_url": "https://rst.xinjiang.gov.cn/xjrst/c112673/202203/6ec49cf36a7c4bacbc549c5079bd24a0.shtml"
+        }
+      ]
+    },
+    {
+      "rule_id": "student_work_study",
+      "group": "劳动合同",
+      "title": "在校生业余勤工助学",
+      "law_id": "LAW-CN-02",
+      "law_title": "关于贯彻执行《中华人民共和国劳动法》若干问题的意见",
+      "article": "第12条（原文序号12．）",
+      "jurisdiction": "全国",
+      "summary": "在校生利用业余时间勤工助学，不视为就业，未建立劳动关系，可以不签订劳动合同。实习须辨别实际用工情形，毕业实习或用工属性争议转人工。",
+      "parameters": {
+        "requires": [
+          "在校生",
+          "利用业余时间",
+          "勤工助学"
+        ],
+        "extend_to_all_internships": false
+      },
+      "citations": [
+        {
+          "law_id": "LAW-CN-02",
+          "law_title": "关于贯彻执行《中华人民共和国劳动法》若干问题的意见",
+          "article": "第12条（原文序号12．）",
+          "jurisdiction": "全国",
+          "source_url": "https://hrss.jl.gov.cn/ldgx/ldyggl/201608/t20160824_2401358.html"
+        }
+      ]
+    },
+    {
+      "rule_id": "sz_bereavement",
+      "group": "工时与工资",
+      "title": "广东丧假（深圳适用）",
+      "law_id": "LAW-SZ-01",
+      "law_title": "广东省职工假期待遇和死亡抚恤待遇规定",
+      "article": "四、",
+      "jurisdiction": "深圳",
+      "summary": "父母、配偶、子女死亡给予3天丧假。配偶父母死亡，经单位批准可给3天。需赴外地料理丧事可按路程给予路程假，途中交通费由职工自理。",
+      "parameters": {
+        "direct_relative_days": 3,
+        "spouse_parent_days_with_approval": 3
+      },
+      "citations": [
+        {
+          "law_id": "LAW-SZ-01",
+          "law_title": "广东省职工假期待遇和死亡抚恤待遇规定",
+          "article": "四、",
+          "jurisdiction": "深圳",
+          "source_url": "https://td.gd.gov.cn/attachment/0/532/532579/4262630.pdf#page=1"
+        },
+        {
+          "law_id": "LAW-CN-07",
+          "law_title": "工资支付暂行规定",
+          "article": "第十一条",
+          "jurisdiction": "全国",
+          "source_url": "https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020220105606656151693.pdf#page=1"
+        }
+      ]
+    },
+    {
+      "rule_id": "bj_bereavement",
+      "group": "工时与工资",
+      "title": "北京私营企业丧假",
+      "law_id": "LAW-CN-07",
+      "law_title": "工资支付暂行规定",
+      "article": "第十一条",
+      "jurisdiction": "北京",
+      "summary": "私营企业无地方统一强制天数；依法发薪，具体天数依适用的公司制度执行。当地人社口径为视具体情况酌给1至3天，不套用广东固定3天。",
+      "parameters": {
+        "uniform_mandatory_days": null,
+        "paid": true,
+        "reference_days": [
+          1,
+          3
+        ]
+      },
+      "citations": [
+        {
+          "law_id": "LAW-CN-07",
+          "law_title": "工资支付暂行规定",
+          "article": "第十一条",
+          "jurisdiction": "全国",
+          "source_url": "https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020220105606656151693.pdf#page=1"
+        }
+      ],
+      "interpretation_sources": [
+        {
+          "title": "属地人社说明",
+          "source_url": "https://rsj.beijing.gov.cn/qaknowledge/202203/t20220331_2645195.html"
+        }
+      ]
+    },
+    {
+      "rule_id": "sh_bereavement",
+      "group": "工时与工资",
+      "title": "上海私营企业丧假",
+      "law_id": "LAW-CN-07",
+      "law_title": "工资支付暂行规定",
+      "article": "第十一条",
+      "jurisdiction": "上海",
+      "summary": "私营企业无地方统一强制天数；依法发薪，具体天数依适用的公司制度执行。当地人社口径为视具体情况酌给1至3天，不套用广东固定3天。",
+      "parameters": {
+        "uniform_mandatory_days": null,
+        "paid": true,
+        "reference_days": [
+          1,
+          3
+        ]
+      },
+      "citations": [
+        {
+          "law_id": "LAW-CN-07",
+          "law_title": "工资支付暂行规定",
+          "article": "第十一条",
+          "jurisdiction": "全国",
+          "source_url": "https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020220105606656151693.pdf#page=1"
+        }
+      ],
+      "interpretation_sources": [
+        {
+          "title": "属地人社说明",
+          "source_url": "https://rsj.sh.gov.cn/tjqgl_17551/20240326/t0035_1423164.html"
+        }
+      ]
+    },
+    {
+      "rule_id": "bj_personal_leave",
+      "group": "工时与工资",
+      "title": "北京事假工资",
+      "law_id": "LAW-BJ-01",
+      "law_title": "北京市工资支付规定",
+      "article": "第二十二条",
+      "jurisdiction": "北京",
+      "summary": "普通事假期间单位可以不支付该期间工资。按日折算为适用月工资基数÷21.75，再乘应出勤而请事假的天数；小时折算另除以8。带薪约定依约执行。",
+      "parameters": {
+        "monthly_paid_days": 21.75,
+        "hours_per_day": 8,
+        "unpaid_absence_only": true,
+        "paid_agreement_applies": true
+      },
+      "citations": [
+        {
+          "law_id": "LAW-BJ-01",
+          "law_title": "北京市工资支付规定",
+          "article": "第二十二条",
+          "jurisdiction": "北京",
+          "source_url": "https://www.beijing.gov.cn/gongkai/zfxxgk/zc/gz/202112/t20211223_2570952.html"
+        },
+        {
+          "law_id": "LAW-CN-07",
+          "law_title": "人力资源社会保障部关于职工全年月平均工作时间和工资折算问题的通知",
+          "article": "二、",
+          "jurisdiction": "全国",
+          "source_url": "https://app.www.gov.cn/govdata/gov/202501/02/523227/article.html"
+        }
+      ]
+    },
+    {
+      "rule_id": "sz_personal_leave",
+      "group": "工时与工资",
+      "title": "深圳事假工资",
+      "law_id": "LAW-SZ-01",
+      "law_title": "深圳市员工工资支付条例",
+      "article": "第二十五条",
+      "jurisdiction": "深圳",
+      "summary": "普通事假期间单位可以不支付该期间工资。按日折算为适用月工资基数÷21.75，再乘应出勤而请事假的天数；小时折算另除以8。带薪约定依约执行。",
+      "parameters": {
+        "monthly_paid_days": 21.75,
+        "hours_per_day": 8,
+        "unpaid_absence_only": true,
+        "paid_agreement_applies": true
+      },
+      "citations": [
+        {
+          "law_id": "LAW-SZ-01",
+          "law_title": "深圳市员工工资支付条例",
+          "article": "第二十五条",
+          "jurisdiction": "深圳",
+          "source_url": "https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html"
+        },
+        {
+          "law_id": "LAW-CN-07",
+          "law_title": "人力资源社会保障部关于职工全年月平均工作时间和工资折算问题的通知",
+          "article": "二、",
+          "jurisdiction": "全国",
+          "source_url": "https://app.www.gov.cn/govdata/gov/202501/02/523227/article.html"
+        }
+      ]
+    },
+    {
+      "rule_id": "sh_personal_leave",
+      "group": "工时与工资",
+      "title": "上海事假工资",
+      "law_id": "LAW-SH-01",
+      "law_title": "上海市企业工资支付办法",
+      "article": "十四、",
+      "jurisdiction": "上海",
+      "summary": "现行办法无单独事假扣薪条款。市人社局答复说明事假期间可不发该期间工资，第十四项仅为折算依据。按日折算为适用月工资基数÷21.75，再乘应出勤而请事假的天数；小时折算另除以8。带薪约定依约执行。",
+      "parameters": {
+        "monthly_paid_days": 21.75,
+        "hours_per_day": 8,
+        "unpaid_absence_only": true,
+        "paid_agreement_applies": true
+      },
+      "citations": [
+        {
+          "law_id": "LAW-SH-01",
+          "law_title": "上海市企业工资支付办法",
+          "article": "十四、",
+          "jurisdiction": "上海",
+          "source_url": "https://rsj.sh.gov.cn/tgzfl_17732/20260731/t0035_1442850.html"
+        },
+        {
+          "law_id": "LAW-CN-07",
+          "law_title": "人力资源社会保障部关于职工全年月平均工作时间和工资折算问题的通知",
+          "article": "二、",
+          "jurisdiction": "全国",
+          "source_url": "https://app.www.gov.cn/govdata/gov/202501/02/523227/article.html"
+        }
+      ],
+      "interpretation_sources": [
+        {
+          "title": "上海人社事假说明",
+          "source_url": "https://rsj.sh.gov.cn/trdhy_17355/20200617/t0035_1382888.html"
+        },
+        {
+          "title": "折算说明",
+          "source_url": "https://rsj.sh.gov.cn/txcgl_17550/20210508/t0035_1398839.html"
+        }
+      ]
+    }
+  ],
+  "historical_context": [
+    {
+      "law_id": "LAW-SH-01",
+      "law_title": "上海市劳动局关于加强企业职工疾病休假管理保障职工疾病休假期间生活的通知",
+      "article": "四、",
+      "jurisdiction": "上海",
+      "source_url": "https://rsj.sh.gov.cn/tgzfl_17732/20230901/t0035_1418018.html",
+      "effective_date": "1995-10-01",
+      "valid_through": "2026-08-15",
+      "current_calculator_eligible": false,
+      "current_retrieval_eligible": false,
+      "expiry_source_url": "https://rsj.sh.gov.cn/tqt_17733/20210508/t0035_1399394.html",
+      "continuous_absence_months_lte_6": [
+        {
+          "min_years": 0,
+          "max_years_exclusive": 2,
+          "rate": 0.6
+        },
+        {
+          "min_years": 2,
+          "max_years_exclusive": 4,
+          "rate": 0.7
+        },
+        {
+          "min_years": 4,
+          "max_years_exclusive": 6,
+          "rate": 0.8
+        },
+        {
+          "min_years": 6,
+          "max_years_exclusive": 8,
+          "rate": 0.9
+        },
+        {
+          "min_years": 8,
+          "max_years_exclusive": null,
+          "rate": 1
+        }
+      ],
+      "continuous_absence_months_gt_6": [
+        {
+          "min_years": 0,
+          "max_years_exclusive": 1,
+          "rate": 0.4
+        },
+        {
+          "min_years": 1,
+          "max_years_exclusive": 3,
+          "rate": 0.5
+        },
+        {
+          "min_years": 3,
+          "max_years_exclusive": null,
+          "rate": 0.6
+        }
+      ],
+      "tenure_measure": "连续工龄",
+      "historical_pay_base_label": "本人工资",
+      "note": "旧文条号只作历史溯源。不得将阶梯百分比用于2026-08-16以后的现行法定计算。"
+    },
+    {
+      "law_id": "LAW-SH-01",
+      "law_title": "上海市劳动和社会保障局关于本市企业职工疾病休假工资或疾病救济费最低标准的通知",
+      "article": "一、及二、",
+      "jurisdiction": "上海",
+      "source_url": "https://rsj.sh.gov.cn/tgzfl_17732/20230901/t0035_1418013.html",
+      "effective_date": "2000-04-01",
+      "valid_through": "2026-08-15",
+      "current_calculator_eligible": false,
+      "current_retrieval_eligible": false,
+      "expiry_source_url": "https://rsj.sh.gov.cn/tqt_17733/20210508/t0035_1399394.html",
+      "note": "旧文曾明确上海最低标准的个人缴费排除口径。当前80%底线单独引用国家意见第59条；不从这份到期文件推导现行金额构成。"
+    }
+  ],
+  "review_items": [
+    {
+      "review_id": "MED-BOUNDARY",
+      "status": "已确认（实务口径）",
+      "law_id": "LAW-CN-05",
+      "jurisdiction": "全国",
+      "item": "全国医疗期档位在整周年的等号归属",
+      "detail": "全国医疗期采用人工确认的实务口径。实际工作年限与本单位工作年限均按实际日期比较，不提前取整。七档区间左闭右开，整周年就高归档。",
+      "effect": "七档互斥，每组非负年限唯一命中一档。上海医疗期单独使用 sh_medical_period。",
+      "source_urls": [
+        "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zcfg/content/post_8966051.html",
+        "https://hrss.sz.gov.cn/zmhd/cjwt/cjwt/ldgx/content/post_12807890.html"
+      ],
+      "confirmed_date": "2026-12-10"
+    },
+    {
+      "review_id": "SH-SICK-TIERS",
+      "status": "已确认（边界保护·标黄转确认）",
+      "law_id": "LAW-SH-01",
+      "jurisdiction": "上海",
+      "item": "上海病假工资旧阶梯到期后的答复边界",
+      "detail": "沪劳保发〔1995〕83号与沪劳保保发〔2000〕14号的有效期截至2026-08-15。旧阶梯仅在 historical_context 中供追溯，不参与现行计算。",
+      "effect": "仅输出上海现行假期工资基数和规定医疗期内当地最低工资80%的底线。强制置信标黄，提示转 HR 确认或联网复核属地最新官方口径。",
+      "source_urls": [
+        "https://rsj.sh.gov.cn/tqt_17733/20210508/t0035_1399394.html",
+        "https://www.shanghai.gov.cn/gwk/search/content/t0035_1442792",
+        "https://rsj.sh.gov.cn/tgzfl_17732/20260731/t0035_1442850.html",
+        "https://hrss.jl.gov.cn/ldgx/ldyggl/201608/t20160824_2401358.html"
+      ],
+      "confirmed_date": "2026-12-10"
+    }
+  ]
+}
